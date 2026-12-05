@@ -21,7 +21,8 @@
     "build:desktop": "tauri build",
     "market:fetch": "tsx scripts/market/fetch.ts",
     "score:build": "tsx scripts/score/build.ts",
-    "report:build": "tsx scripts/report/build.ts"
+    "report:build": "tsx scripts/report/build.ts",
+    "debate:build": "tsx scripts/debate/build.ts"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
