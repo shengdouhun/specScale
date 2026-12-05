@@ -210,7 +210,62 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我给出 60 分，依据是 mk.roe 仅 0.099076，低于我对稳健盈利的要求；管理层在资本回报上的表现不足以支撑更高分。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我打 40 分，同样看 mk.roe=0.099076：管理层未能把留存收益转化为高回报，资本配置效率平庸，这压低了我的评价。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧在分数而非证据：三方都依赖 mk.roe=0.099076。若该字段有误，结论可能翻转；还需多年 ROE 序列与同业对比才能裁决。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "buffett",
+      "stance": "challenge",
+      "text": "我给 0 分，因为护城河应体现为持续高回报。mk.roe 仅 0.099076，低于我对优质企业的一般要求，难以证明存在宽护城河。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我打 30 分，看重的是成长与经营质量。mk.roe 为 0.099076，虽不突出，但仅凭单期 ROE 不能否定护城河，需结合更多经营数据判断。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 mk.roe=0.099076（可信度 0.95）。若该值有误，0 分与 30 分结论都可能翻转；仅凭单期 ROE 不足以裁决，还需多年 ROE 序列及同业对比数据。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

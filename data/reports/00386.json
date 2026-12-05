@@ -233,7 +233,70 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打40分，核心顾虑在杠杆：mk.debt_ratio 为 0.540841，负债占比过半，安全边际被压缩。请对方说明这一负债结构是否可接受。",
+      "factRefs": [
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我同样40分，但更关注盈利质量：mk.roe 仅 0.032358，资本回报偏低。负债率 0.540841 需结合回报看，低 ROE 下高杠杆更值得追问。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖两条证据：mk.debt_ratio=0.540841 与 mk.roe=0.032358，可信度均 0.95。若任一数据被修正，结论可能翻转。尚需负债期限结构与 ROE 历史序列才能裁决。",
+      "factRefs": [
+        "mk.debt_ratio",
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "成长质量分差30，我仅给30分。归母净利润318.09亿元看似可观，但须对照营业收入27835.83亿元看利润厚度；研发/营收仅0.57%，成长投入薄弱，质量存疑。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue",
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "研发/营收0.57%确实偏低，但成长质量不能只看投入比例。归母净利润318.09亿元与营业收入27835.83亿元并存，说明规模转化尚在；我打7分，是因成长持续性证据不足。",
+      "factRefs": [
+        "mk.rd_to_revenue",
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖三条证据：归母净利润、营业收入、研发/营收。若研发/营收数据有误，费雪的成长判断会翻转；若利润与收入口径变化，格雷厄姆的厚度判断也需重估。尚缺多年趋势数据方可裁决。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue",
+        "mk.rd_to_revenue"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

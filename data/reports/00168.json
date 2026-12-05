@@ -251,7 +251,96 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我仅得 50 分，与两位相差 50 分。请先说明：你们给出 100 分，依据的是哪条估值证据？我看到的只有 market.pe 与 market.pb 两项。",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我的判断基于 market.pe 为 11.17 这一盈利定价证据，而非情绪。若该字段失真，我的结论会翻转；但仅凭它，我仍坚持原分。",
+      "factRefs": [
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议焦点是分差 50 依赖哪条证据。buffett 依赖 market.pe，graham 同时追问 market.pb。若 market.pe 错误，100 分结论翻转；若 market.pb 补充后仍为 1.5，则需再核两项可信度 0.9 是否成立才能裁决。",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 60 分，是因为资产折价的安全边际还不够扎实。市净率 1.5 意味着买入价高于账面净资产，折价保护有限，请先说明这层溢价靠什么支撑。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我打 100 分，看的是资产质量而非单纯折价。商誉占净资产仅 0.041479，账面几乎不含虚增，1.5 倍市净率对应的是干净资产，折价风险可控。",
+      "factRefs": [
+        "mk.goodwill_to_equity",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧在证据依赖：格雷厄姆依据 market.pb 判折价不足，巴菲特依据 mk.goodwill_to_equity 判资产干净。若商誉数据失真，巴菲特结论会翻转；若市净率口径有误，格雷厄姆结论会翻转。裁决还需资产明细与折价口径数据。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "challenge",
+      "text": "我给 0 分，因为成长质量要看研发投入能否支撑持续创新。研发/营收仅 0.003752，几乎看不到成长引擎，利润与收入再大也难证明成长质量。",
+      "factRefs": [
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我打 30 分，依据归母净利润 4588101137 与营业收入 32473493664 的规模，公司具备稳定盈利基础；但成长质量不能只看研发比例，需结合利润与收入关系判断。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 mk.rd_to_revenue 与 is.parent_net_profit、is.revenue。若研发/营收数据错误，费雪 0 分结论可能翻转；还需利润增速与收入增速数据才能裁决成长质量。",
+      "factRefs": [
+        "mk.rd_to_revenue",
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

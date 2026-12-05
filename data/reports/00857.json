@@ -233,7 +233,65 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "challenge",
+      "text": "我打 40 分，核心质疑在资本回报：ROE 仅 0.088855，低于我对优质企业的要求，管理层用股东资本创造价值的能力不足。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我打 80 分，看重的是资产安全：资产负债率 0.360642 处于稳健区间，管理层未过度举债，防御性投资者可接受。",
+      "factRefs": [
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧依赖不同证据：巴菲特引 mk.roe，格雷厄姆引 mk.debt_ratio。若 ROE 数据有误，40 分结论或翻转；若负债率失真，80 分亦动摇。裁决尚需现金流与分红数据。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我质疑 100 分的高分依据。市净率仅 0.92，低于净资产，安全边际是否被高估？请说明估值判断依赖哪条证据。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我的判断基于市净率 0.92 与市盈率 10.04 的组合，低估值提供缓冲；若该数据失真，结论会翻转，需更多财务数据裁决。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议聚焦估值证据。依赖 market.pb 与 market.pe；若二者可信度下降，结论可能翻转。尚需更多数据方可裁决。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

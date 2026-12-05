@@ -251,7 +251,97 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "challenge",
+      "text": "我分差40，核心疑问在回报质量：ROE仅0.099388，接近一成，是否足以支撑长期复利？请用该字段说明，别谈其他。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我80分看的是安全边际：资产负债率0.332236，负债水平可控，防守面成立。ROE 0.099388虽不亮眼，但低杠杆下不构成本金风险。",
+      "factRefs": [
+        "mk.debt_ratio",
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点依赖两条证据：mk.roe=0.099388与mk.debt_ratio=0.332236。若ROE数据被修正，巴菲特结论可能翻转；若负债率被修正，格雷厄姆结论可能翻转。裁决还需ROE的多年序列与负债结构明细。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我给 60 分，依据是 is.parent_net_profit 与 is.revenue 的规模。但成长质量不能只看利润体量，费雪给 37 分、巴菲特给 30 分，分歧点在哪条证据？",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我质疑的是成长来源：mk.rd_to_revenue 仅 0.027855，研发投入占比偏低，难以支撑内生成长质量，故给 37 分。",
+      "factRefs": [
+        "mk.rd_to_revenue",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 mk.rd_to_revenue 与 is.parent_net_profit。若研发占比数据有误，费雪结论可能翻转；尚需利润增速与研发资本化数据才能裁决。",
+      "factRefs": [
+        "mk.rd_to_revenue",
+        "is.parent_net_profit"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我给出 70 分，是因为价格判断只依赖 market.pb=1 与 market.pe=11.02 两个字段，缺少净资产与盈利稳定性数据，无法确认安全边际。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我给出 100 分，依据同样是 market.pb=1 与 market.pe=11.02：价格相对账面与盈利都不高，但这两个字段本身不说明盈利质量。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧在于对同一组字段的解读：graham 依赖 market.pb 与 market.pe 追问安全边际，buffett 依赖同两字段给出高分。若字段有误，结论会翻转；还需净资产与盈利稳定性数据才能裁决。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

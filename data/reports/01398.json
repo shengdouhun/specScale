@@ -192,7 +192,7 @@
       "divergenceId": "management",
       "speakerId": "graham",
       "stance": "challenge",
-      "text": "我打 60 分，依据是 mk.roe 仅 0.089248，低于我通常要求的净资产回报水平，管理层资本运用效率存疑。",
+      "text": "我给出 60 分，依据是 mk.roe 为 0.089248，低于我通常要求的稳健回报水平。请巴菲特、费雪说明：你们的分差是否也建立在同一字段上？",
       "factRefs": [
         "mk.roe"
       ]
@@ -201,7 +201,7 @@
       "divergenceId": "management",
       "speakerId": "buffett",
       "stance": "response",
-      "text": "我打 40 分，同样看 mk.roe=0.089248，回报偏低说明管理层配置资本能力有限，但单凭此一项不足以定论。",
+      "text": "我的 40 分同样只依赖 mk.roe=0.089248，这一回报水平不足以支撑高分。若该字段有误，我的判断会翻转；但目前没有其他字段可用。",
       "factRefs": [
         "mk.roe"
       ]
@@ -210,7 +210,7 @@
       "divergenceId": "management",
       "speakerId": "referee",
       "stance": "arbitrate",
-      "text": "争议依赖 mk.roe=0.089248（可信度 0.95）。若该值有误，双方结论可能翻转；还需多年 ROE 序列与同业对比数据才能裁决。",
+      "text": "争议焦点是 mk.roe=0.089248（可信度 0.95）。三方结论均依赖此单一字段；若该值错误，结论可能翻转。尚需更多管理层相关字段才能裁决分差。",
       "factRefs": [
         "mk.roe"
       ]
@@ -219,7 +219,7 @@
       "divergenceId": "moat",
       "speakerId": "buffett",
       "stance": "challenge",
-      "text": "护城河评分我给 0 分。唯一可用证据 mk.roe 仅 0.089248，我无法据此确认长期超额回报的持续性，故不给分。",
+      "text": "护城河应体现为持续高回报。mk.roe 仅 0.089248，低于我通常要求的水平，这更像平庸生意而非宽护城河。请解释这一数字如何支撑护城河判断。",
       "factRefs": [
         "mk.roe"
       ]
@@ -228,7 +228,7 @@
       "divergenceId": "moat",
       "speakerId": "graham",
       "stance": "response",
-      "text": "我依据 mk.roe=0.089248 给出 30 分，仅表示该指标处于可接受区间，并非对护城河的强判断。",
+      "text": "我关注的是资产回报的稳定性而非高增长。mk.roe 为 0.089248，说明净资产产生利润的能力有限，护城河评分 30 分已反映这一保守判断，无需上调。",
       "factRefs": [
         "mk.roe"
       ]
@@ -237,7 +237,7 @@
       "divergenceId": "moat",
       "speakerId": "referee",
       "stance": "arbitrate",
-      "text": "争议依赖 mk.roe=0.089248（可信度 0.95）。若该值有误，双方结论都可能翻转；仅凭此单一字段无法裁决护城河分差，需补充数据。",
+      "text": "争议依赖 mk.roe=0.089248（可信度 0.95）。若该值有误，双方结论均可能翻转。仅凭单一字段无法裁决护城河强弱，还需多年 ROE 序列及同业对比数据。",
       "factRefs": [
         "mk.roe"
       ]

@@ -5,8 +5,8 @@
 ## 现阶段
 
 C1（变更 `app-shell`）：跨端应用外壳。同一套前端在 macOS 桌面与手机浏览器中运行，
-桌面由 Tauri 2 承载，手机走 PWA。Windows 打包留待后续变更——架构上已具备条件，
-但 Tauri 不能交叉编译，必须在 Windows 环境里产出并验收。
+桌面由 Tauri 2 承载，手机走 PWA。Windows 打包暂不推进——架构上已具备条件，但 Tauri 不能交叉编译，
+需要在 Windows 环境里产出并验收。
 
 **当前只有一只虚构的演示标的（`DEMO` / 示例控股），所有数字都是假的。**
 数据接入、评分引擎、报告生成分别在后续变更 `fact-base`、`scorecard-engine`、`value-report`、`roundtable` 中完成。
@@ -134,7 +134,7 @@ pnpm build:desktop    # 产出安装包
 产物位置：`src-tauri/target/release/bundle/macos/` 与 `.../bundle/dmg/`。
 
 **Tauri 不支持交叉编译。** Windows 的 `msi` / `nsis` 只能在 Windows 上产出（`tauri.conf.json`
-里已保留这两个 target），需要在 CI 里用 Windows runner 或本机 Windows 环境验收。
+里保留了这两个 target），当前不推进。
 
 本机已验证：macOS 13.7.8 + Rust 1.96 下产出 `specScale.app`（4.44 MiB）与
 `specScale_0.1.0_x64.dmg`（1.88 MiB），启动后窗口 1280×860、工作台正常渲染。

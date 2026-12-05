@@ -233,7 +233,67 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "price",
+      "speakerId": "fisher",
+      "stance": "challenge",
+      "text": "费雪给 100 分，但可用证据只有 market.pe=19.47 与 market.pb=1.17。请说明高分依赖哪条证据，若该证据失真，结论是否翻转？",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我 40 分依据 market.pb=1.17 偏低、market.pe=19.47 偏高，两者指向不一致。费雪若只凭单一字段给满分，需补充数据才能支撑。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议在证据依赖：费雪高分需指明依据 market.pe 还是 market.pb；格雷厄姆低分同样依赖这两条。二者可信度 0.9，若失真结论可能翻转，尚缺更多字段裁决。",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 60 分，因为资产折价的分差 40 尚未被证据填平。市净率仅 1.17，折价空间有限；请先说明折价依据的是哪条证据。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "折价讨论不能只看市净率。商誉/净资产仅 0.007931，账面资产几乎不含虚增商誉，资产质量本身不构成折价理由。",
+      "factRefs": [
+        "mk.goodwill_to_equity",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖两条证据：market.pb 与 mk.goodwill_to_equity。若市净率或商誉占比数据有误，折价结论可能翻转；尚需资产明细与折价口径数据才能裁决。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

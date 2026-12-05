@@ -210,7 +210,65 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "巴菲特给50分，我质疑：仅凭 is.parent_net_profit 与 is.revenue 无法判断成长质量，缺少多年趋势与现金流，高分缺乏证据支撑。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我依据 is.parent_net_profit 与 is.revenue 的相对规模判断盈利体量，但承认这两项只是单期存量，成长质量需多年数据验证。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点：50分依赖哪条证据。双方均引用 is.parent_net_profit 与 is.revenue，若二者口径有误结论翻转；尚需多年序列与现金流数据方可裁决。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我给出 100 分，依据是 mk.roe 达 0.163948，盈利水平足以支撑安全边际判断。但管理层分差 40 的争议不能只靠单一盈利指标定论。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我 70 分，同样看 mk.roe=0.163948，说明资本运用效率尚可；但管理层质量不能仅凭 ROE 推断，分差 40 的差距缺乏其他证据支撑。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "双方均依赖 mk.roe=0.163948，该字段若被修正，评分结论可能翻转。仅凭此一项无法裁决管理层分差 40，需补充管理层相关数据。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

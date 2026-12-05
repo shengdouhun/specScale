@@ -233,7 +233,65 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 33 分，核心是资产折价不足。market.pb 为 5.21，价格远高于账面资产，安全边际从何谈起？请先解释这一溢价。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "高 pb 不等于资产虚高。mk.goodwill_to_equity 仅 0.010772，账面资产几乎不含商誉水分，折价担忧缺乏依据。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖两条证据：market.pb 支撑格雷厄姆的溢价质疑，mk.goodwill_to_equity 支撑巴菲特对资产质量的辩护。若后者失真，结论可能翻转；还需资产明细与盈利数据方可裁决。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 0 分，因为价格缺乏安全边际。market.pb 为 5.21，远高于我要求的折价区间；仅凭这一条，我就不接受当前定价。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我打 60 分，看的是成长对价格的支撑。market.pe 为 27.66，若成长兑现，这个倍数可以消化；但需确认盈利增速是否匹配。",
+      "factRefs": [
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议在估值口径：格雷厄姆依赖 market.pb=5.21，费雪依赖 market.pe=27.66。若 pb 数据有误，0 分结论会翻转；若 pe 有误，60 分依据动摇。还需盈利增速与净资产数据才能裁决。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

@@ -251,7 +251,96 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我仅给 23 分，因价格缺乏安全边际。market.pb 为 2.7，已高于我偏好的低估值区间，买入即承担回撤风险。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "市净率 2.7 需结合盈利能力看，market.pe 仅 11.39，说明价格相对盈利并不昂贵，我愿给 100 分。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧在估值锚：格雷厄姆依赖 market.pb=2.7，巴菲特依赖 market.pe=11.39。若 pb 数据有误，格雷厄姆结论或翻转；需补充盈利质量数据方可裁决。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 33 分，核心是资产折价不足：market.pb 为 2.7，价格远高于账面，安全边际从何谈起？请先解释这一溢价。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "账面溢价不等于资产质量差。mk.goodwill_to_equity 仅 0.002731，几乎无商誉水分，净资产更实，2.7 的 pb 对应的是真实资产而非虚增。",
+      "factRefs": [
+        "mk.goodwill_to_equity",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点在于 pb 2.7 是否被商誉撑高。证据显示商誉占比极低，折价论据被削弱；但仅凭两项字段无法裁决资产折价是否合理，还需资产结构与盈利能力数据。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "challenge",
+      "text": "成长质量分差60，我质疑高分的依据。研发/营收仅0.004913，成长靠什么驱动？请高分方说明成长来源。",
+      "factRefs": [
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我打100分看的是盈利与规模：归母净利润51777327785、营业收入349079082852，利润真实可核。研发占比低不影响我对财务稳健的判断。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点在于成长质量该由研发投入还是利润规模衡量。费雪依赖mk.rd_to_revenue，格雷厄姆依赖is.parent_net_profit与is.revenue。若研发口径有误，费雪结论或翻转；还需营收与利润的多年增速数据才能裁决。",
+      "factRefs": [
+        "mk.rd_to_revenue",
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

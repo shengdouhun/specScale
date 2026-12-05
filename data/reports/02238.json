@@ -232,7 +232,68 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打60分，看重营收规模。但成长质量不能只看收入体量，研发投入占比仅1.7%，是否意味着成长靠规模而非创新？请解释。",
+      "factRefs": [
+        "is.revenue",
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我打27分正因如此：营收近965亿，研发占比却仅1.7%，成长质量存疑。规模不等于成长动能，缺乏研发支撑的扩张难以持续。",
+      "factRefs": [
+        "is.revenue",
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖两条证据：营收965亿与研发占比1.7%。若研发占比数据有误，费雪结论可能翻转；若营收口径不同，格雷厄姆判断亦变。尚需研发投入绝对值与多年趋势数据方可裁决。",
+      "factRefs": [
+        "is.revenue",
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打30分，核心依据是ROE为负，股东回报能力已丧失；负债率0.489709虽未越界，但盈利为负时杠杆放大风险。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我打25分，比格雷厄姆更低，因为成长视角下ROE为负说明经营质量恶化，负债率0.489709只是静态缓冲，不构成成长证据。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议在负ROE的权重。格雷厄姆依赖mk.roe与mk.debt_ratio，费雪同源但更看成长。若mk.roe转正，结论或翻转；需更多期ROE与负债率数据裁决。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

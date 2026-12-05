@@ -233,7 +233,68 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我仅得 23 分，分歧在价格。市净率 1.65 意味着我须为账面资产付六成溢价，安全边际不足；市盈率 14.91 也非低估区间。请高分者说明定价依据。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我给出 100 分，看重的是价格与盈利能力匹配。市盈率 14.91 对应的是可接受的买入成本，市净率 1.65 说明账面未被高估，两者共同支撑当前定价合理。",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧依赖 market.pb 与 market.pe 两条证据。若市净率高于 1.65 或市盈率高于 14.91，格雷厄姆结论不变、巴菲特结论可能翻转；裁决还需净资产收益率与盈利增速数据。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 17 分，核心是资产折价不足。市净率仅 1.65，安全边际太薄；商誉占净资产 0.1928，这部分在清算时未必能兑现，账面资产需打折看待。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "商誉占净资产 0.1928 并不算重，市净率 1.65 说明市场已给资产一定溢价。我更看重资产背后的盈利能力，而非单纯折价买入。",
+      "factRefs": [
+        "mk.goodwill_to_equity",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧依赖两条证据：market.pb 决定折价空间，mk.goodwill_to_equity 决定资产质量。若商誉实际不可回收，格雷厄姆结论加强；若市净率被误读，巴菲特结论翻转。还需商誉减值测试与有形净资产数据。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

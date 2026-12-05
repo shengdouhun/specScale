@@ -251,7 +251,95 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "费雪给 100 分、我给 13 分，分差 87。我只看安全边际：market.pb 为 3.01，账面价值溢价明显，价格并不便宜。请说明你的高分依据。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我的评分看成长质量而非账面折价。market.pe 为 15.85，盈利对价并不极端，若成长持续，pb 高可由回报消化。格雷厄姆的尺子不衡量成长。",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点在于用哪条证据：格雷厄姆依赖 market.pb=3.01 判贵，费雪依赖 market.pe=15.85 判可接受。若 pb 数据有误，格雷厄姆结论可能翻转；若 pe 失真，费雪论据削弱。仅凭两项估值字段无法裁决，还需成长与回报数据。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 60 分，核心顾虑是杠杆。mk.debt_ratio 为 0.61165，负债占比偏高，安全边际不足。请说明：这一负债结构是否可持续？",
+      "factRefs": [
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "负债率要看盈利能力配合。mk.roe 为 0.189382，股东回报稳健，说明资本运用有效。高杠杆若由经营现金流支撑，并非不可接受。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点在于 mk.debt_ratio 是否被 mk.roe 抵消。若负债率数据有误，格雷厄姆结论成立；若 ROE 数据有误，巴菲特论据削弱。尚需负债结构与现金流数据方可裁决。",
+      "factRefs": [
+        "mk.debt_ratio",
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 17 分，是因为资产折价的安全边际不足。市净率 3.01 意味着买入价远高于账面净资产，折价无从谈起。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "市净率 3.01 确实不便宜，但商誉占净资产仅 0.144896，账面资产质量未被虚增，折价判断不能只看倍数。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 market.pb 与 mk.goodwill_to_equity 两条证据。若市净率或商誉占比数据有误，折价结论可能翻转；还需净资产收益率等数据才能裁决。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

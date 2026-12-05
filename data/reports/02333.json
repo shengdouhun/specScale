@@ -233,7 +233,69 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "成长质量分差43，我打100分。归母净利润9865280190.16元，但营收222824238516.25元，利润率仅约4.4%，成长是否靠规模而非盈利质量？",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我打57分，研发/营收0.046819，投入强度有限。营收222824238516.25元体量大，但成长质量要看研发转化，归母净利润9865280190.16元能否持续？",
+      "factRefs": [
+        "mk.rd_to_revenue",
+        "is.revenue",
+        "is.parent_net_profit"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖三条证据：归母净利润9865280190.16、营收222824238516.25、研发/营收0.046819。若利润率或研发强度数据有误，结论可能翻转；还需多年趋势数据才能裁决。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue",
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 40 分，核心顾虑是杠杆。mk.debt_ratio 高达 0.609868，负债占比偏高，安全边际不足，这样的结构在我眼里难以给出高分。",
+      "factRefs": [
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "负债率高不等于差生意。mk.roe 为 0.118228，说明股东资本仍在有效运转；我更看重资本回报而非单看 mk.debt_ratio 的绝对水平。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧依赖两条证据：graham 靠 mk.debt_ratio，buffett 靠 mk.roe。若 mk.debt_ratio 数据有误，graham 结论会翻转；若 mk.roe 失真，buffett 论据削弱。还需负债结构与 roe 稳定性数据才能裁决。",
+      "factRefs": [
+        "mk.debt_ratio",
+        "mk.roe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

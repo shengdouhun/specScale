@@ -210,7 +210,65 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我给出30分，依据是归母净利润2430.21亿元与营业收入6583.10亿元这两个字段。但仅凭这两个数字无法判断成长质量，请说明利润增长是否来自可持续经营。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我打0分，同样只看到归母净利润2430.21亿元和营业收入6583.10亿元。没有多年趋势与资本回报数据，无法确认成长质量，故不给分。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧在评分而非事实：双方都依赖归母净利润2430.21亿元与营业收入6583.10亿元。若这两项数据有误，结论会翻转；还需多年利润与收入序列及资本回报数据才能裁决。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "buffett",
+      "stance": "challenge",
+      "text": "我给 0 分，因为护城河应体现为持续高回报。mk.roe 仅 0.078889，低于我对优质企业的要求，难以证明存在宽护城河。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我打 30 分，看重的是资产与稳健，而非高回报。mk.roe 为 0.078889，虽不突出，但仅凭此一项不能否定护城河，需更多数据。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 mk.roe=0.078889（可信度 0.95）。若该值有误，双方结论都可能翻转；仅凭此字段无法裁决护城河，需补充更多字段。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

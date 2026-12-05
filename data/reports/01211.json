@@ -251,7 +251,98 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我仅得 23 分，分歧在价格。请两位说明：以 market.pe 13.82 与 market.pb 1.72 衡量，当前价格的安全边际依据何在？",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我 100 分不靠低价取胜。market.pe 13.82 对应的盈利回报可覆盖持有成本，market.pb 1.72 说明为资产付的溢价有限，价格未脱离价值。",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点：分差 77 是否由价格证据支撑。格雷厄姆依赖 market.pe 与 market.pb 追问安全边际；巴菲特以同两字段回应。若这两项数据有误，结论将翻转；尚需现金流与负债数据方可裁决。",
+      "factRefs": [
+        "market.pe",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "分差 67 说明分歧集中在资产折价。我只看可验证的账面保护：market.pb 为 1.72，价格高于净资产，安全边际从何而来？请先说明折价依据。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "折价不只看 pb。mk.goodwill_to_equity 仅 0.017125，商誉几乎可忽略，净资产质量干净，账面值更接近真实资产，1.72 的溢价并非无据。",
+      "factRefs": [
+        "mk.goodwill_to_equity",
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点：折价依赖哪条证据。格雷厄姆依赖 market.pb=1.72，若该值下修则其结论翻转；巴菲特依赖 mk.goodwill_to_equity=0.017125，若商誉占比升高则其结论翻转。尚需资产明细数据方可裁决。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我给出 100 分，依据是 mk.roic 仅 0.096766、mk.roe 为 0.142682，资本回报并不突出；护城河若真实存在，应体现在回报率上，而非叙事。",
+      "factRefs": [
+        "mk.roic",
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我 65 分关注成长质量：mk.gross_margin 0.177445 说明定价权有限，但护城河可先于回报率显现，单凭 mk.roic 0.096766 不足以否定。",
+      "factRefs": [
+        "mk.gross_margin",
+        "mk.roic"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争点在于用哪条证据裁决：格雷厄姆依赖 mk.roic 0.096766 与 mk.roe 0.142682，费雪依赖 mk.gross_margin 0.177445。若回报率数据有误，格雷厄姆结论会翻转；还需多年回报率序列才能裁决。",
+      "factRefs": [
+        "mk.roic",
+        "mk.roe",
+        "mk.gross_margin"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

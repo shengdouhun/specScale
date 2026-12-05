@@ -220,17 +220,17 @@
       "divergenceId": "management",
       "speakerId": "fisher",
       "stance": "challenge",
-      "text": "我打 65 分，依据是 mk.roe 仅 0.040126，管理层资本运用效率偏低；但 mk.debt_ratio 0.204645 显示杠杆保守。请格雷厄姆说明 60 分是否主要来自低负债而非盈利质量。",
+      "text": "我拿 65 分，格雷厄姆 60 分，巴菲特 0 分。分歧核心在管理层：低负债是稳健还是保守？请格雷厄姆先说明，你给 60 分依据哪条证据。",
       "factRefs": [
-        "mk.roe",
-        "mk.debt_ratio"
+        "mk.debt_ratio",
+        "mk.roe"
       ]
     },
     {
       "divergenceId": "management",
       "speakerId": "graham",
       "stance": "response",
-      "text": "我的 60 分确实更看重 mk.debt_ratio 0.204645 的稳健，而非 mk.roe 0.040126 的回报水平；低负债提供安全边际，但低 ROE 削弱吸引力，故不给更高分。",
+      "text": "我给 60 分，主要看 mk.debt_ratio 为 0.204645，负债结构尚可；但 mk.roe 仅 0.040126，资本回报偏低，管理层运用股东资金的效率不足以给高分。",
       "factRefs": [
         "mk.debt_ratio",
         "mk.roe"
@@ -240,10 +240,10 @@
       "divergenceId": "management",
       "speakerId": "referee",
       "stance": "arbitrate",
-      "text": "争议依赖两条证据：mk.roe 0.040126 与 mk.debt_ratio 0.204645。若 ROE 数据有误，费雪 65 分结论可能翻转；若负债率有误，格雷厄姆 60 分基础动摇。尚需管理层资本配置与分红数据方可裁决。",
+      "text": "争议依赖 mk.debt_ratio 与 mk.roe 两条证据。若 mk.roe 数据有误，格雷厄姆的低分理由会翻转；若 mk.debt_ratio 失真，费雪的稳健判断也动摇。裁决前需补充管理层资本配置与分红数据。",
       "factRefs": [
-        "mk.roe",
-        "mk.debt_ratio"
+        "mk.debt_ratio",
+        "mk.roe"
       ]
     }
   ],

@@ -193,7 +193,36 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我仅得 23 分，分歧在价格。请先说明：1.57 倍市净率对应的账面价值是否可靠？若资产质量存疑，低市净率也不构成安全边际。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我给出 100 分，依据是 13.97 倍市盈率对应的盈利能力，而非账面资产。价格是否合理，应看盈利回报，而非市净率高低。",
+      "factRefs": [
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议焦点：估值锚是市净率还是市盈率。格雷厄姆依赖 market.pb，巴菲特依赖 market.pe。若账面价值失真，格雷厄姆结论会翻转；若盈利不可持续，巴菲特结论会翻转。尚需资产质量与盈利稳定性数据方可裁决。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

@@ -251,7 +251,96 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "challenge",
+      "text": "成长质量要看研发投入能否支撑长期扩张，但研发/营收仅0.004166，占比极低，这样的投入强度如何支撑持续成长？",
+      "factRefs": [
+        "mk.rd_to_revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我关注的是盈利的实在性：归母净利润122082000000对应营业收入398220000000，利润规模可观，成长质量应先看利润是否真实落地。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖mk.rd_to_revenue与is.parent_net_profit、is.revenue。若研发占比数据有误，费雪的质疑会翻转；还需研发投入的绝对额与多年趋势数据才能裁决。",
+      "factRefs": [
+        "mk.rd_to_revenue",
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打60分，核心疑虑是资产折价是否真实。市净率仅1.02，账面资产几乎等于市价，折价空间有限；商誉占比极低，说明资产质量干净，但折价论据不足。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "低市净率配合极低商誉，意味着账面净资产更接近可验证的实体资产，折价判断的可靠性反而更高，这正是我愿意给满分的原因。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "asset-discount",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "分歧在于市净率1.02能否支撑折价结论。若该字段有误，格雷厄姆的质疑成立、结论可能翻转；商誉占比0.0186仅佐证资产干净。尚需资产重估与减值数据方可裁决。",
+      "factRefs": [
+        "market.pb",
+        "mk.goodwill_to_equity"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 60 分，是因为价格证据不足。market.pb 仅 1.02，接近净资产，但单凭市净率无法判断安全边际是否真实。",
+      "factRefs": [
+        "market.pb"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我打 100 分，看重的是价格与盈利的关系。market.pe 为 7.43，说明市场对盈利的定价偏低，这正是价格议题的核心。",
+      "factRefs": [
+        "market.pe"
+      ]
+    },
+    {
+      "divergenceId": "price",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议在于：格雷厄姆依赖 market.pb，巴菲特依赖 market.pe。若 market.pb 数据有误，格雷厄姆的结论会翻转；若 market.pe 失真，巴菲特的判断也会动摇。裁决还需净资产与盈利的绝对数值。",
+      "factRefs": [
+        "market.pb",
+        "market.pe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

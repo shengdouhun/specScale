@@ -192,7 +192,38 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "challenge",
+      "text": "成长质量给 0 分，是因为现有字段只有归母净利润和营业收入，看不到研发投入、客户结构或增长来源，无法判断成长是否可持续。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我依据归母净利润 150181000000 与营业收入 337532000000 给出 30 分，但这两个字段只能说明规模，不能证明成长质量，分差本身缺乏证据支撑。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 is.parent_net_profit 与 is.revenue 两条证据；若这两条数据有误，分数结论会翻转。还需多年净利润与营业收入序列及增长来源数据才能裁决。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

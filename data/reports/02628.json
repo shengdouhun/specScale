@@ -169,7 +169,37 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "成长质量给50分，我只认已披露数字。归母净利润相对营业收入的比例，是我判断盈利质量的第一道关；仅凭这两个字段，我无法确认成长是否由真实盈利支撑。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "成长质量看的是利润能否持续转化为股东价值。归母净利润是股东真正享有的部分，营业收入只是规模；我依赖归母净利润这一条，但仅有单期数字不足以判断持续性。",
+      "factRefs": [
+        "is.parent_net_profit"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议在于：50分依赖归母净利润与营业收入的组合，还是单看归母净利润。若两字段口径或期间不一致，结论会翻转。裁决还需：两字段的同期口径说明、多期归母净利润序列、以及利润与收入的勾稽关系。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

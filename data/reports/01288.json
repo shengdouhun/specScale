@@ -228,7 +228,92 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "growth",
+      "speakerId": "fisher",
+      "stance": "challenge",
+      "text": "我给出 0 分，是因为成长质量不能只看利润规模。请先说明：归母净利润与营业收入之间如何体现成长性？",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我给出 30 分，依据是归母净利润 291041000000 与营业收入 725306000000 均为可核验字段，但仅凭这两项无法判断成长质量。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "growth",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 is.parent_net_profit 与 is.revenue 两条证据；若这两项数据有误，结论会翻转。还需多年同口径序列及利润与收入的变动关系数据才能裁决。",
+      "factRefs": [
+        "is.parent_net_profit",
+        "is.revenue"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 60 分，依据是 mk.roe 仅 0.091802，低于我要求的稳健回报水平；管理层运用股东资本效率偏弱，这是扣分主因。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我打 40 分，同样看 mk.roe=0.091802：资本回报偏低，管理层再投资纪律存疑；但单一指标不足以定论，需更多证据。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "双方均依赖 mk.roe=0.091802（可信度 0.95）。若该值有误，结论可能翻转；仅凭此字段无法裁决 30 分分差，需补充管理层相关数据。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "buffett",
+      "stance": "challenge",
+      "text": "我给 0 分，因为唯一可用证据 mk.roe 仅 0.091802，护城河应体现为持续高回报，这一水平不足以支撑宽护城河判断。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "我打 30 分，依据同样是 mk.roe=0.091802：它至少说明资本运用有正回报，但单点数据无法证明护城河的持续性，故只给中等分。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 mk.roe=0.091802（可信度 0.95）。若该值有误，双方结论都可能翻转；还需多年 ROE 序列与同业对比数据才能裁决护城河分差。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",

@@ -210,7 +210,62 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "challenge",
+      "text": "我打 60 分，依据 mk.roe 仅 0.096307，低于我要求的稳健回报水平，管理层资本运用效率存疑。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "buffett",
+      "stance": "response",
+      "text": "我打 40 分，同样看 mk.roe=0.096307，回报偏低，管理层未能把留存利润转化为高回报，分差由此而来。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "双方均依赖 mk.roe=0.096307（可信度 0.95）。若该值被修正，结论可能翻转；还需多年 ROE 序列与同行对比数据才能裁决分差。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "buffett",
+      "stance": "challenge",
+      "text": "护城河应体现为持续高回报，但 mk.roe 仅 0.096307，未显示定价权或成本优势，我无法据此确认护城河存在。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "fisher",
+      "stance": "response",
+      "text": "单看 mk.roe=0.096307 不足以否定护城河，需结合业务质量与研发投入等成长性证据，现有字段无法覆盖。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "moat",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖 mk.roe=0.096307（可信度0.95）。若该值显著更高，巴菲特结论或翻转；若更低，费雪亦难辩护。尚需多年 ROE 序列及同业对比数据方可裁决。",
+      "factRefs": [
+        "mk.roe"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",
