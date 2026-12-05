@@ -1,0 +1,1205 @@
+{
+  "schemaVersion": 1,
+  "company": {
+    "name": "建设银行",
+    "hkCode": "00939",
+    "aCode": "601939",
+    "industry": "银行"
+  },
+  "accountingStandard": "CAS",
+  "currency": "CNY",
+  "periods": [
+    "2021A",
+    "2022A",
+    "2023A",
+    "2024A",
+    "2025A"
+  ],
+  "facts": {
+    "bs.bond_payable": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 1323377000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 1646870000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 1895735000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 2386595000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 2593524000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "bs.cash": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        }
+      ]
+    },
+    "bs.cip": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 11628000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 9971000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 7423000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 4319000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 6002000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "bs.fixed_assets": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 156698000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 157014000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 159948000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 165116000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 165235000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "bs.goodwill": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 2141000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 2256000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 2456000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 2522000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 2416000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "bs.inventory": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        }
+      ]
+    },
+    "bs.long_loan": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        }
+      ]
+    },
+    "bs.receivables": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        }
+      ]
+    },
+    "bs.short_loan": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        }
+      ]
+    },
+    "bs.total_assets": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 30253979000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 34600711000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 38324826000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 40571149000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 45631818000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "bs.total_current_assets": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        }
+      ]
+    },
+    "bs.total_current_liabilities": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0
+        }
+      ]
+    },
+    "bs.total_equity": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 2614122000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 2876244000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 3172074000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 3343965000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 3686077000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "bs.total_liabilities": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 27639857000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 31724467000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 35152752000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 37227184000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 41945741000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BBALANCE",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "cf.capex": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 21235000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 23751000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 25093000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 29172000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 23564000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "cf.operating_cash_flow": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 436718000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 978419000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 642850000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 338023000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 2101242000000,
+          "source": "eastmoney:RPT_F10_FINANCE_BCASHFLOW",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "is.cost_of_sales": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        }
+      ]
+    },
+    "is.finance_expense": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        }
+      ]
+    },
+    "is.income_tax": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 74484000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 58836000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 56917000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 48095000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 40833000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "is.net_profit": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 303928000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 324863000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 332460000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 336282000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 339790000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "is.operating_profit": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 378776000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 383625000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 389227000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 384272000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 381631000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "is.parent_net_profit": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 302513000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 324727000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 332653000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 335577000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 338906000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "is.rd_expense": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0
+        }
+      ]
+    },
+    "is.revenue": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 824246000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 783760000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 769736000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 746970000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 761049000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "is.total_profit": {
+      "unit": "CNY",
+      "derived": false,
+      "dependsOn": [],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 378412000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 383699000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 389377000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 384377000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 380623000000,
+          "source": "eastmoney:RPT_F10_FINANCE_GINCOME",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "mk.debt_ratio": {
+      "unit": "ratio",
+      "derived": true,
+      "dependsOn": [
+        "bs.total_assets",
+        "bs.total_liabilities"
+      ],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 0.913594,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 0.916873,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 0.917232,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 0.917578,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 0.919221,
+          "source": "derived",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "mk.goodwill_to_equity": {
+      "unit": "ratio",
+      "derived": true,
+      "dependsOn": [
+        "bs.goodwill",
+        "bs.total_equity"
+      ],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 0.000819,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 0.000784,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 0.000774,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 0.000754,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 0.000655,
+          "source": "derived",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "mk.gross_margin": {
+      "unit": "ratio",
+      "derived": true,
+      "dependsOn": [
+        "is.cost_of_sales",
+        "is.revenue"
+      ],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        }
+      ]
+    },
+    "mk.rd_to_revenue": {
+      "unit": "ratio",
+      "derived": true,
+      "dependsOn": [
+        "is.rd_expense",
+        "is.revenue"
+      ],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        }
+      ]
+    },
+    "mk.roe": {
+      "unit": "ratio",
+      "derived": true,
+      "dependsOn": [
+        "bs.total_equity",
+        "is.parent_net_profit"
+      ],
+      "points": [
+        {
+          "period": "2021A",
+          "value": 0.115723,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2022A",
+          "value": 0.11829,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2023A",
+          "value": 0.109999,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2024A",
+          "value": 0.103,
+          "source": "derived",
+          "confidence": 0.95
+        },
+        {
+          "period": "2025A",
+          "value": 0.096416,
+          "source": "derived",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "mk.roic": {
+      "unit": "ratio",
+      "derived": true,
+      "dependsOn": [
+        "bs.total_assets",
+        "bs.total_current_liabilities",
+        "is.operating_profit"
+      ],
+      "points": [
+        {
+          "period": "2021A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2022A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2023A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2024A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        },
+        {
+          "period": "2025A",
+          "value": null,
+          "source": "derived",
+          "confidence": 0
+        }
+      ]
+    }
+  },
+  "missing": [
+    "bs.cash",
+    "bs.inventory",
+    "bs.long_loan",
+    "bs.receivables",
+    "bs.short_loan",
+    "bs.total_current_assets",
+    "bs.total_current_liabilities",
+    "is.cost_of_sales",
+    "is.finance_expense",
+    "is.rd_expense",
+    "mk.gross_margin",
+    "mk.rd_to_revenue",
+    "mk.roic"
+  ],
+  "meta": {
+    "adapter": "eastmoney",
+    "fetchedAt": "2026-12-05T11:32:35.709Z"
+  }
+}

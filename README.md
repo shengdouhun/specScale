@@ -47,9 +47,26 @@ src/
   components/  侧栏、底部导航与报告五区块
   styles/      设计令牌与基础样式
 src-tauri/     桌面壳，Rust 只负责开窗，不承载业务
-scripts/       图标生成
-tests/         契约、组件与只读行为测试
+scripts/       图标生成、事实抓取与规范化
+data/          A+H 标的池与 Fact Base 快照
+tests/         契约、组件、只读行为与快照重放测试
 ```
+
+## 事实底座（Fact Base）
+
+`data/universe.json` 收录 24 只 A+H 双重上市标的，`data/facts/<aCode>.json` 是从结构化报表抓取并规范化的快照。
+
+- 31 个字段（25 个基础 + 6 个派生），每个取数点都带 `source`、`period`、`confidence`
+- 缺失字段显式记 `null` 并进入 `missing` 清单，不用 0 填充
+- 快照进仓库，评分与测试只读快照，不访问网络
+
+```bash
+pnpm facts:fetch   # 抓取全量并写快照，需要网络
+pnpm facts:check   # 离线校验 schema、缺失率与可信度区间
+```
+
+抽检结果与缺失字段分析见 [docs/fact-base-verify.md](docs/fact-base-verify.md)。
+银行、保险、证券的科目体系与一般企业不同，当前各有 10–15 个字段缺失，这部分由后续评分引擎按行业处理。
 
 ## 三端
 
