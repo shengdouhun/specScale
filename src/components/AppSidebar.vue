@@ -43,7 +43,7 @@ const themeLabel = computed(
         <span class="faint">主题</span>
         <span>{{ themeLabel }}</span>
       </button>
-      <p class="sidebar__version">v0.1 · 演示数据</p>
+      <p class="sidebar__version">v0.1 · 24 只 A+H</p>
     </div>
   </aside>
 </template>

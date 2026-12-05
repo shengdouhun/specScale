@@ -1,22 +1,10 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed } from 'vue'
 
-import { useViewport } from '@/composables/useViewport'
-import { demoReport } from '@/mocks/demoReport'
+import { CATALOG } from '@/data/reports'
 
-const router = useRouter()
-const { isReadonly } = useViewport()
-
-const ticker = ref(demoReport.ticker)
-
-function submit(): void {
-  const value = ticker.value.trim().toUpperCase()
-  if (!value) {
-    return
-  }
-  void router.push(`/report/${encodeURIComponent(value)}`)
-}
+const available = computed(() => CATALOG.filter((entry) => entry.hasReport))
+const pending = computed(() => CATALOG.filter((entry) => !entry.hasReport))
 
 const steps = [
   { id: '01', name: '事实底座', description: '财报字段逐项溯源，标注可信度' },
@@ -37,36 +25,26 @@ const steps = [
       </p>
     </section>
 
-    <section v-if="!isReadonly" class="card start">
-      <form class="start__form" @submit.prevent="submit">
-        <label class="start__label" for="ticker">公司代码</label>
-        <div class="start__row">
-          <input
-            id="ticker"
-            v-model="ticker"
-            class="start__input num"
-            type="text"
-            inputmode="text"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="例如 DEMO"
-          />
-          <button class="start__submit" type="submit">生成尽调报告</button>
-        </div>
-        <p class="start__hint faint">
-          C1 阶段只有一只演示标的（<span class="num">{{ demoReport.ticker }}</span>），
-          其它代码会提示暂无数据。
-        </p>
-      </form>
-    </section>
+    <section class="card start" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title" class="section-title">A+H 标的池</h2>
+        <span class="section-note">{{ available.length }} 只有报告 · 共 {{ CATALOG.length }} 只</span>
+      </div>
 
-    <section v-else class="card start">
-      <p class="start__readonly">
-        移动端为只读视图。发起分析请到桌面端，或直接查看已有的演示报告。
+      <ul class="catalog">
+        <li v-for="entry in available" :key="entry.hkCode">
+          <RouterLink class="catalog__item" :to="`/report/${entry.hkCode}`">
+            <span class="catalog__name">{{ entry.name }}</span>
+            <span class="catalog__meta faint">
+              <span class="num">{{ entry.hkCode }}</span> · {{ entry.industry }}
+            </span>
+          </RouterLink>
+        </li>
+      </ul>
+
+      <p v-if="pending.length > 0" class="start__hint faint">
+        另有 {{ pending.length }} 只标的缺少快照，暂不可查看。
       </p>
-      <RouterLink class="start__link" :to="`/report/${demoReport.ticker}`">
-        查看演示报告
-      </RouterLink>
     </section>
 
     <section class="flow" aria-labelledby="flow-title">
@@ -114,59 +92,40 @@ const steps = [
   padding: var(--space-5);
 }
 
-.start__label {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  margin-bottom: var(--space-2);
-}
-
-.start__row {
-  display: flex;
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--space-2);
 }
 
-.start__input {
-  flex: 1;
-  min-width: 0;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-base);
-  color: var(--color-text);
-  background: var(--color-surface-2);
+.catalog__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.start__input:focus {
+.catalog__item:hover {
   border-color: var(--color-accent);
+  background: var(--color-accent-soft);
 }
 
-.start__submit {
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
+.catalog__name {
   font-size: var(--text-sm);
   font-weight: 600;
-  white-space: nowrap;
 }
 
-.start__hint {
-  margin-top: var(--space-2);
+.catalog__meta {
   font-size: var(--text-xs);
 }
 
-.start__readonly {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.start__link {
-  display: inline-block;
+.start__hint {
   margin-top: var(--space-3);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-accent);
+  font-size: var(--text-xs);
 }
 
 .steps {
@@ -203,10 +162,6 @@ const steps = [
 @media (max-width: 767px) {
   .hero__title {
     font-size: var(--text-2xl);
-  }
-
-  .start__row {
-    flex-direction: column;
   }
 }
 </style>

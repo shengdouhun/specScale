@@ -62,11 +62,11 @@ function onSelect(event: Event): void {
     <section class="card settings__card" aria-labelledby="data-title">
       <div class="section-head">
         <h2 id="data-title" class="section-title">数据源</h2>
-        <span class="section-note">尚未接入</span>
+        <span class="section-note">A+H · 24 只</span>
       </div>
       <p class="settings__text muted">
-        C1 阶段只使用内置演示数据。真实财报接入、字段级可信度与 A+H 标的池，将在
-        <span class="num">fact-base</span> 变更中完成。
+        财报事实来自 A 股结构化报表，逐字段标注来源与可信度；行情取 H 股价格与估值倍数；
+        评分由格雷厄姆、巴菲特、费雪三套规则在本地计算。所有报告随应用打包，断网可读。
       </p>
     </section>
 
@@ -76,7 +76,7 @@ function onSelect(event: Event): void {
         <span class="section-note">v0.1.0</span>
       </div>
       <p class="settings__text muted">
-        specScale 以规范为尺，以证据权衡。当前版本的评分与结论均为演示数据，不构成任何投资建议。
+        specScale 以规范为尺，以证据权衡。评分与结论来自公开财报与行情的本地计算，不构成任何投资建议。
       </p>
     </section>
   </div>

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "ticker": "00386",
+  "companyName": "中国石化",
+  "asOf": "2026-12-05",
+  "conclusion": {
+    "summary": "中国石化：1 位通过、0 位观察、2 位否决。分歧集中在「管理层」，分差 40。最弱维度是「成长质量」，平均 12 分。",
+    "masters": [
+      {
+        "masterId": "graham",
+        "verdict": "pass",
+        "oneLiner": "综合 74.0；最强 资产折价 100，最弱 成长质量 30"
+      },
+      {
+        "masterId": "buffett",
+        "verdict": "reject",
+        "oneLiner": "触发否决：buffett-low-roic"
+      },
+      {
+        "masterId": "fisher",
+        "verdict": "reject",
+        "oneLiner": "触发否决：fisher-no-rd"
+      }
+    ]
+  },
+  "scorecards": [
+    {
+      "masterId": "graham",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb",
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 40,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.debt_ratio",
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 90,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb",
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": [
+        {
+          "ruleId": "graham-goodwill-heavy",
+          "triggered": false,
+          "factRef": "bs.goodwill"
+        },
+        {
+          "ruleId": "graham-debt-heavy",
+          "triggered": false,
+          "factRef": "bs.total_liabilities"
+        }
+      ]
+    },
+    {
+      "masterId": "buffett",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 100,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 8,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.gross_margin",
+            "mk.roe",
+            "mk.roic"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.parent_net_profit",
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": [
+        {
+          "ruleId": "buffett-low-roic",
+          "triggered": true,
+          "factRef": "is.operating_profit"
+        }
+      ]
+    },
+    {
+      "masterId": "fisher",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 100,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.gross_margin",
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 7,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue",
+            "mk.rd_to_revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 40,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.debt_ratio",
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": [
+        {
+          "ruleId": "fisher-no-rd",
+          "triggered": true,
+          "factRef": "is.rd_expense"
+        }
+      ]
+    }
+  ],
+  "divergence": [
+    {
+      "dimensionId": "management",
+      "spread": 40,
+      "masterScores": [
+        {
+          "masterId": "graham",
+          "score": 40
+        },
+        {
+          "masterId": "fisher",
+          "score": 40
+        },
+        {
+          "masterId": "buffett",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "dimensionId": "growth",
+      "spread": 30,
+      "masterScores": [
+        {
+          "masterId": "graham",
+          "score": 30
+        },
+        {
+          "masterId": "fisher",
+          "score": 7
+        },
+        {
+          "masterId": "buffett",
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "debate": [],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "question": "「成长质量」平均只有 12 分，是行业属性还是公司问题？",
+      "whyItMatters": "如果属于行业属性，应调整该维度权重；如果是个股问题，它就是这家公司的核心风险。"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "ticker": "02318",
+  "companyName": "中国平安",
+  "asOf": "2026-12-05",
+  "conclusion": {
+    "summary": "中国平安：0 位通过、1 位观察、2 位否决。分歧集中在「管理层」，分差 30。最弱维度是「成长质量」，平均 5 分。",
+    "masters": [
+      {
+        "masterId": "graham",
+        "verdict": "watch",
+        "oneLiner": "综合 64.0；最强 资产折价 80，最弱 成长质量 0"
+      },
+      {
+        "masterId": "buffett",
+        "verdict": "reject",
+        "oneLiner": "综合 36.0；最强 资产折价 100，最弱 护城河 0"
+      },
+      {
+        "masterId": "fisher",
+        "verdict": "reject",
+        "oneLiner": "综合 30.0；最强 资产折价 100，最弱 成长质量 0"
+      }
+    ]
+  },
+  "scorecards": [
+    {
+      "masterId": "graham",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 80,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb",
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 60,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 80,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb",
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": [
+        {
+          "ruleId": "graham-goodwill-heavy",
+          "triggered": false,
+          "factRef": "bs.goodwill"
+        }
+      ]
+    },
+    {
+      "masterId": "buffett",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 100,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 15,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.parent_net_profit",
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 40,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": []
+    },
+    {
+      "masterId": "fisher",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 100,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": []
+    }
+  ],
+  "divergence": [
+    {
+      "dimensionId": "management",
+      "spread": 30,
+      "masterScores": [
+        {
+          "masterId": "graham",
+          "score": 60
+        },
+        {
+          "masterId": "buffett",
+          "score": 40
+        },
+        {
+          "masterId": "fisher",
+          "score": 30
+        }
+      ]
+    },
+    {
+      "dimensionId": "moat",
+      "spread": 30,
+      "masterScores": [
+        {
+          "masterId": "graham",
+          "score": 30
+        },
+        {
+          "masterId": "fisher",
+          "score": 30
+        },
+        {
+          "masterId": "buffett",
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "debate": [],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "question": "「成长质量」平均只有 5 分，是行业属性还是公司问题？",
+      "whyItMatters": "如果属于行业属性，应调整该维度权重；如果是个股问题，它就是这家公司的核心风险。"
+    }
+  ]
+}

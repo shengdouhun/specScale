@@ -86,6 +86,22 @@ pnpm score:build    # 读事实与行情，离线产出 data/scores/<aCode>.json
 
 抽检与阈值说明见 [docs/scorecard-verify.md](docs/scorecard-verify.md)。
 
+## 尽调报告
+
+四条命令按顺序跑完，报告页展示的就是真实公司：
+
+```bash
+pnpm facts:fetch     # 财报事实（需要网络）
+pnpm market:fetch    # H 股行情（需要网络）
+pnpm score:build     # 三位老师评分（离线）
+pnpm report:build    # 组合成报告（离线）
+```
+
+报告写在 `data/reports/<hkCode>.json`，构建前端时通过 `import.meta.glob` 打进包里，
+所以 Tauri 与 PWA 断网也能打开。工作台列出 24 只 A+H 标的，点击即进入对应报告。
+
+`debate` 字段当前为空数组，由后续的 `roundtable` 变更填充真实辩论。
+
 ## 三端
 
 ### 浏览器与 PWA

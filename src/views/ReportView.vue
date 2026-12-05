@@ -3,12 +3,13 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 import ReportBody from '@/components/report/ReportBody.vue'
-import { demoReport } from '@/mocks/demoReport'
+import { findReport, REPORT_INDEX } from '@/data/reports'
 
 const route = useRoute()
 
 const ticker = computed(() => String(route.params.ticker ?? '').toUpperCase())
-const report = computed(() => (ticker.value === demoReport.ticker ? demoReport : null))
+const report = computed(() => findReport(ticker.value))
+const available = computed(() => REPORT_INDEX.slice(0, 8))
 </script>
 
 <template>
@@ -16,13 +17,13 @@ const report = computed(() => (ticker.value === demoReport.ticker ? demoReport :
     <template v-if="report">
       <header class="report-head">
         <div>
-          <p class="eyebrow">尽调报告 · 演示数据</p>
+          <p class="eyebrow">尽调报告</p>
           <h1 class="report-head__name">{{ report.companyName }}</h1>
           <p class="report-head__meta muted">
             <span class="num">{{ report.ticker }}</span> · 数据截止 {{ report.asOf }}
           </p>
         </div>
-        <span class="report-head__demo">演示数据，非真实财报</span>
+        <span class="report-head__demo">事实 · 评分 · 行情</span>
       </header>
 
       <ReportBody :document="report" />
@@ -30,14 +31,18 @@ const report = computed(() => (ticker.value === demoReport.ticker ? demoReport :
 
     <section v-else class="card report-missing">
       <p class="eyebrow">尽调报告</p>
-      <h1 class="report-missing__title">暂无 {{ ticker }} 的演示数据</h1>
+      <h1 class="report-missing__title">暂无 {{ ticker }} 的报告</h1>
       <p class="muted">
-        C1 阶段只内置了一只演示标的（<span class="num">{{ demoReport.ticker }}</span>）。
-        真实数据接入在后续变更中完成。
+        报告由事实、评分、行情三份快照组合而成。这个代码还没有构建报告，或者不在 A+H 标的池里。
       </p>
-      <RouterLink class="button-link" :to="`/report/${demoReport.ticker}`">
-        查看演示报告
-      </RouterLink>
+      <ul class="report-missing__list">
+        <li v-for="item in available" :key="item.ticker">
+          <RouterLink class="report-missing__link" :to="`/report/${item.ticker}`">
+            <span>{{ item.companyName }}</span>
+            <span class="num faint">{{ item.ticker }}</span>
+          </RouterLink>
+        </li>
+      </ul>
     </section>
   </div>
 </template>
@@ -71,9 +76,9 @@ const report = computed(() => (ticker.value === demoReport.ticker ? demoReport :
 .report-head__demo {
   flex: 0 0 auto;
   font-size: var(--text-xs);
-  color: var(--color-warning);
-  background: var(--color-warning-soft);
-  border: 1px solid color-mix(in srgb, var(--color-warning) 30%, transparent);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, transparent);
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
 }
@@ -88,15 +93,27 @@ const report = computed(() => (ticker.value === demoReport.ticker ? demoReport :
   margin: var(--space-2) 0 var(--space-3);
 }
 
-.button-link {
-  display: inline-block;
+.report-missing__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
   margin-top: var(--space-4);
-  padding: var(--space-2) var(--space-4);
+}
+
+.report-missing__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
   font-size: var(--text-sm);
-  font-weight: 600;
+}
+
+.report-missing__link:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-strong);
 }
 
 @media (max-width: 767px) {
