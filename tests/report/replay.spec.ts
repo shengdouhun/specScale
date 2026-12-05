@@ -38,8 +38,13 @@ describe.skipIf(files.length === 0)('报告快照', () => {
       expect(report.conclusion.masters).toHaveLength(3)
       expect(report.scorecards).toHaveLength(3)
       expect(report.hypotheses.length).toBeGreaterThan(0)
-      // 辩论由 roundtable 填充，本阶段必须为空
-      expect(report.debate).toEqual([])
+      // 辩论可能为空（未跑 debate:build），但一旦存在就必须有证据引用
+      expect(Array.isArray(report.debate)).toBe(true)
+      for (const entry of report.debate) {
+        expect(entry.factRefs.length).toBeGreaterThan(0)
+        expect(['challenge', 'response', 'arbitrate']).toContain(entry.stance)
+        expect(entry.text.length).toBeGreaterThan(0)
+      }
     }
   })
 })

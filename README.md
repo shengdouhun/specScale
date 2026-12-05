@@ -100,7 +100,21 @@ pnpm report:build    # 组合成报告（离线）
 报告写在 `data/reports/<hkCode>.json`，构建前端时通过 `import.meta.glob` 打进包里，
 所以 Tauri 与 PWA 断网也能打开。工作台列出 24 只 A+H 标的，点击即进入对应报告。
 
-`debate` 字段当前为空数组，由后续的 `roundtable` 变更填充真实辩论。
+## 圆桌辩论
+
+对报告里的每个分歧点生成质询、回应与裁决，写回 `debate` 字段。模型只读结构化事实，不参与打分。
+
+```bash
+LLM_BASE_URL=https://api.deepseek.com/v1 \
+LLM_MODEL=deepseek-chat \
+LLM_API_KEY=*** \
+pnpm debate:build -- 00914 01398   # 不传代码则处理全部标的
+```
+
+- 只从环境变量读凭据，不写文件、不进仓库
+- 缺任一变量即跳过生成，报告保持 `debate: []`，退出码 0
+- 每条发言必须引用字段 id，未知字段的发言会被丢弃并记日志
+- 验证记录见 [docs/roundtable-verify.md](docs/roundtable-verify.md)
 
 ## 三端
 

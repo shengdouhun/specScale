@@ -49,7 +49,10 @@ const groups = computed(() =>
             class="debate__entry"
             :class="[
               `debate__entry--${entry.stance}`,
-              { 'is-referee': entry.speakerId === 'referee' },
+              {
+                'is-referee': entry.speakerId === 'referee',
+                'is-unsupported': entry.factRefs.length === 0,
+              },
             ]"
           >
             <div class="debate__meta">
@@ -59,6 +62,7 @@ const groups = computed(() =>
             <p class="debate__text">{{ entry.text }}</p>
             <ul class="debate__refs" aria-label="引用字段">
               <li v-for="ref in entry.factRefs" :key="ref" class="debate__ref num">{{ ref }}</li>
+              <li v-if="entry.factRefs.length === 0" class="debate__warn">未引用证据</li>
             </ul>
           </li>
         </ul>
@@ -154,6 +158,16 @@ const groups = computed(() =>
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-3);
+}
+
+.debate__entry.is-unsupported {
+  border-left-color: var(--color-negative);
+}
+
+.debate__warn {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-negative);
 }
 
 .debate__ref {

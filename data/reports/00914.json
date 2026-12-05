@@ -215,7 +215,38 @@
       ]
     }
   ],
-  "debate": [],
+  "debate": [
+    {
+      "divergenceId": "management",
+      "speakerId": "fisher",
+      "stance": "challenge",
+      "text": "我打 65 分，依据是 mk.roe 仅 0.040126，管理层资本运用效率偏低；但 mk.debt_ratio 0.204645 显示杠杆保守。请格雷厄姆说明 60 分是否主要来自低负债而非盈利质量。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "graham",
+      "stance": "response",
+      "text": "我的 60 分确实更看重 mk.debt_ratio 0.204645 的稳健，而非 mk.roe 0.040126 的回报水平；低负债提供安全边际，但低 ROE 削弱吸引力，故不给更高分。",
+      "factRefs": [
+        "mk.debt_ratio",
+        "mk.roe"
+      ]
+    },
+    {
+      "divergenceId": "management",
+      "speakerId": "referee",
+      "stance": "arbitrate",
+      "text": "争议依赖两条证据：mk.roe 0.040126 与 mk.debt_ratio 0.204645。若 ROE 数据有误，费雪 65 分结论可能翻转；若负债率有误，格雷厄姆 60 分基础动摇。尚需管理层资本配置与分红数据方可裁决。",
+      "factRefs": [
+        "mk.roe",
+        "mk.debt_ratio"
+      ]
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",
