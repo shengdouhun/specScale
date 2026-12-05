@@ -68,6 +68,24 @@ pnpm facts:check   # 离线校验 schema、缺失率与可信度区间
 抽检结果与缺失字段分析见 [docs/fact-base-verify.md](docs/fact-base-verify.md)。
 银行、保险、证券的科目体系与一般企业不同，当前各有 10–15 个字段缺失，这部分由后续评分引擎按行业处理。
 
+## 评分引擎（Scorecard）
+
+三位老师（格雷厄姆 / 巴菲特 / 费雪）各有一份配置：维度权重、指标规则、一票否决与适用范围。加老师只需加一份配置。
+
+```bash
+pnpm market:fetch   # 抓取 H 股行情，需要网络
+pnpm score:build    # 读事实与行情，离线产出 data/scores/<aCode>.json
+```
+
+规则要点：
+
+- 维度分只对可用规则加权，被跳过的规则不计 0 分、也不进分母
+- 金融企业（银行/保险/证券）自动跳过毛利率、资产负债率这类不适用的指标
+- 触发一票否决直接 `reject`，并带上规则 id 与依据字段
+- 没有价格、或可用维度权重不足 0.6 时判 `insufficient-data`，不强行凑分
+
+抽检与阈值说明见 [docs/scorecard-verify.md](docs/scorecard-verify.md)。
+
 ## 三端
 
 ### 浏览器与 PWA
@@ -103,7 +121,7 @@ pnpm tauri build --bundles app
 
 ```bash
 pnpm check   # 类型 + 构建
-pnpm test    # 13 个用例
+pnpm test    # 72 个用例
 ```
 
 移动端只读、375px 无横向滚动、深色主题、离线外壳，均已通过浏览器自动化实测，

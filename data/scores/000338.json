@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "ticker": "02338",
+  "companyName": "潍柴动力",
+  "asOf": "2026-12-05",
+  "masters": [
+    {
+      "masterId": "graham",
+      "verdict": "reject",
+      "oneLiner": "综合 24.9；最强 管理层 40，最弱 资产折价 17"
+    },
+    {
+      "masterId": "buffett",
+      "verdict": "reject",
+      "oneLiner": "触发否决：buffett-low-roic"
+    },
+    {
+      "masterId": "fisher",
+      "verdict": "reject",
+      "oneLiner": "综合 29.7；最强 价格 100，最弱 管理层 15"
+    }
+  ],
+  "scorecards": [
+    {
+      "masterId": "graham",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 17,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb",
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 40,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.debt_ratio",
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 23,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb",
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": [
+        {
+          "ruleId": "graham-goodwill-heavy",
+          "triggered": false,
+          "factRef": "bs.goodwill"
+        },
+        {
+          "ruleId": "graham-debt-heavy",
+          "triggered": false,
+          "factRef": "bs.total_liabilities"
+        }
+      ]
+    },
+    {
+      "masterId": "buffett",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 50,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 8,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.gross_margin",
+            "mk.roe",
+            "mk.roic"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 15,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.parent_net_profit",
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 40,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": [
+        {
+          "ruleId": "buffett-low-roic",
+          "triggered": true,
+          "factRef": "is.operating_profit"
+        }
+      ]
+    },
+    {
+      "masterId": "fisher",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 50,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.goodwill_to_equity"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.gross_margin",
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 17,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue",
+            "mk.rd_to_revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 15,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.debt_ratio",
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": [
+        {
+          "ruleId": "fisher-no-rd",
+          "triggered": false,
+          "factRef": "is.rd_expense"
+        }
+      ]
+    }
+  ],
+  "missingInputs": []
+}

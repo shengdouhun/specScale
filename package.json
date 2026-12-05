@@ -18,7 +18,9 @@
     "facts:fetch": "tsx scripts/facts/fetch.ts",
     "facts:check": "tsx scripts/facts/check.ts",
     "tauri": "tauri",
-    "build:desktop": "tauri build"
+    "build:desktop": "tauri build",
+    "market:fetch": "tsx scripts/market/fetch.ts",
+    "score:build": "tsx scripts/score/build.ts"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",

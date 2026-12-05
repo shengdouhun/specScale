@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "ticker": "01398",
+  "companyName": "工商银行",
+  "asOf": "2026-12-05",
+  "masters": [
+    {
+      "masterId": "graham",
+      "verdict": "pass",
+      "oneLiner": "综合 77.0；最强 资产折价 100，最弱 成长质量 0"
+    },
+    {
+      "masterId": "buffett",
+      "verdict": "reject",
+      "oneLiner": "综合 25.6；最强 价格 100，最弱 成长质量 0"
+    },
+    {
+      "masterId": "fisher",
+      "verdict": "reject",
+      "oneLiner": "综合 26.3；最强 价格 100，最弱 成长质量 0"
+    }
+  ],
+  "scorecards": [
+    {
+      "masterId": "graham",
+      "dimensions": [
+        {
+          "dimensionId": "asset-discount",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb"
+          ]
+        },
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 60,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pb",
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": []
+    },
+    {
+      "masterId": "buffett",
+      "dimensions": [
+        {
+          "dimensionId": "moat",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.parent_net_profit",
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 40,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": []
+    },
+    {
+      "masterId": "fisher",
+      "dimensions": [
+        {
+          "dimensionId": "moat",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "growth",
+          "score": 0,
+          "confidence": 0.95,
+          "factRefs": [
+            "is.revenue"
+          ]
+        },
+        {
+          "dimensionId": "management",
+          "score": 30,
+          "confidence": 0.95,
+          "factRefs": [
+            "mk.roe"
+          ]
+        },
+        {
+          "dimensionId": "price",
+          "score": 100,
+          "confidence": 0.9,
+          "factRefs": [
+            "market.pe"
+          ]
+        }
+      ],
+      "vetoes": []
+    }
+  ],
+  "missingInputs": [
+    "mk.goodwill_to_equity"
+  ]
+}

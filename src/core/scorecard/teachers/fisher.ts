@@ -1,0 +1,163 @@
+import type { TeacherConfig } from '../types'
+
+const INF = Number.POSITIVE_INFINITY
+const NEG_INF = Number.NEGATIVE_INFINITY
+
+/**
+ * 费雪：成长质量优先，用研发与利润率判断「能不能长大」。
+ * 阈值参考《怎样选择成长股》的 15 要点，取其中可量化的部分。
+ */
+export const fisherConfig = {
+  masterId: 'fisher',
+  name: '费雪',
+  weights: {
+    'asset-discount': 0.05,
+    moat: 0.25,
+    growth: 0.35,
+    management: 0.25,
+    price: 0.1,
+  },
+  passThreshold: 70,
+  watchThreshold: 50,
+  requiresPrice: true,
+  rules: [
+    {
+      id: 'fisher-revenue-growth',
+      dimensionId: 'growth',
+      metricId: 'is.revenue',
+      aggregate: 'cagr',
+      direction: 'atLeast',
+      bands: [
+        { bound: 0.15, score: 100 },
+        { bound: 0.08, score: 60 },
+        { bound: 0.03, score: 30 },
+        { bound: NEG_INF, score: 0 },
+      ],
+      weight: 2,
+      industries: 'all',
+      note: '五年营收复合增速是成长股的第一道门槛',
+    },
+    {
+      id: 'fisher-rd-intensity',
+      dimensionId: 'growth',
+      metricId: 'mk.rd_to_revenue',
+      aggregate: 'latest',
+      direction: 'atLeast',
+      bands: [
+        { bound: 0.05, score: 100 },
+        { bound: 0.02, score: 50 },
+        { bound: 0.005, score: 20 },
+        { bound: NEG_INF, score: 0 },
+      ],
+      weight: 1,
+      industries: 'general',
+      note: '研发强度低于 1% 的公司很难持续推出新产品；金融企业不适用',
+    },
+    {
+      id: 'fisher-gross-margin',
+      dimensionId: 'moat',
+      metricId: 'mk.gross_margin',
+      aggregate: 'average',
+      direction: 'atLeast',
+      bands: [
+        { bound: 0.4, score: 100 },
+        { bound: 0.25, score: 60 },
+        { bound: 0.15, score: 30 },
+        { bound: NEG_INF, score: 0 },
+      ],
+      weight: 1,
+      industries: 'general',
+      note: '高毛利意味着定价权，是成长可持续的前提',
+    },
+    {
+      id: 'fisher-roe',
+      dimensionId: 'moat',
+      metricId: 'mk.roe',
+      aggregate: 'average',
+      direction: 'atLeast',
+      bands: [
+        { bound: 0.15, score: 100 },
+        { bound: 0.1, score: 60 },
+        { bound: 0.05, score: 30 },
+        { bound: NEG_INF, score: 0 },
+      ],
+      weight: 1,
+      industries: 'all',
+      note: '五年平均 ROE 衡量成长的资本效率',
+    },
+    {
+      id: 'fisher-management-roe',
+      dimensionId: 'management',
+      metricId: 'mk.roe',
+      aggregate: 'average',
+      direction: 'atLeast',
+      bands: [
+        { bound: 0.15, score: 100 },
+        { bound: 0.1, score: 60 },
+        { bound: 0.05, score: 30 },
+        { bound: NEG_INF, score: 0 },
+      ],
+      weight: 1,
+      industries: 'all',
+      note: '管理层的第一项考核是资本回报',
+    },
+    {
+      id: 'fisher-debt',
+      dimensionId: 'management',
+      metricId: 'mk.debt_ratio',
+      aggregate: 'latest',
+      direction: 'upTo',
+      bands: [
+        { bound: 0.4, score: 100 },
+        { bound: 0.6, score: 50 },
+        { bound: INF, score: 0 },
+      ],
+      weight: 1,
+      industries: 'general',
+      note: '高杠杆会限制成长投入的弹性',
+    },
+    {
+      id: 'fisher-goodwill',
+      dimensionId: 'asset-discount',
+      metricId: 'mk.goodwill_to_equity',
+      aggregate: 'latest',
+      direction: 'upTo',
+      bands: [
+        { bound: 0.05, score: 100 },
+        { bound: 0.2, score: 50 },
+        { bound: INF, score: 0 },
+      ],
+      weight: 1,
+      industries: 'all',
+      note: '费雪不靠资产折价买入，这一维权重很低，仅作风险扣分',
+    },
+    {
+      id: 'fisher-pe',
+      dimensionId: 'price',
+      metricId: 'market.pe',
+      aggregate: 'latest',
+      direction: 'upTo',
+      bands: [
+        { bound: 20, score: 100 },
+        { bound: 30, score: 60 },
+        { bound: 50, score: 20 },
+        { bound: INF, score: 0 },
+      ],
+      weight: 1,
+      industries: 'all',
+      note: '费雪愿意为成长付溢价，但 50 倍以上不再考虑',
+    },
+  ],
+  vetoes: [
+    {
+      id: 'fisher-no-rd',
+      metricId: 'mk.rd_to_revenue',
+      aggregate: 'latest',
+      operator: 'lt',
+      threshold: 0.01,
+      industries: 'general',
+      factRefs: ['is.rd_expense', 'is.revenue'],
+      note: '研发强度低于 1%，成长逻辑不成立',
+    },
+  ],
+} satisfies TeacherConfig
