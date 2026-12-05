@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { useViewport } from '@/composables/useViewport'
+import {
+  clearCredentials,
+  loadCredentials,
+  maskKey,
+  saveCredentials,
+  toLlmConfig,
+} from '@/core/llm/credentials'
+import { callChat } from '@/core/llm/debate'
 import { THEME_OPTIONS, useThemeStore } from '@/stores/theme'
-import type { ThemePreference } from '@/stores/theme'
 
 const theme = useThemeStore()
 const { isReadonly } = useViewport()
@@ -12,14 +19,61 @@ const currentLabel = computed(
   () => THEME_OPTIONS.find((option) => option.value === theme.preference)?.label ?? '跟随系统',
 )
 
-function onSelect(event: Event): void {
-  const target = event.target
-  if (!(target instanceof HTMLInputElement)) {
+const saved = loadCredentials()
+const baseUrl = ref(saved?.baseUrl ?? 'https://api.deepseek.com/v1')
+const model = ref(saved?.model ?? 'deepseek-chat')
+const apiKey = ref(saved?.apiKey ?? '')
+const status = ref('')
+const testing = ref(false)
+
+function persist(): void {
+  const url = baseUrl.value.trim()
+  const name = model.value.trim()
+  const key = apiKey.value.trim()
+  if (!url || !name || !key) {
+    status.value = '三项都要填完整'
     return
   }
+  saveCredentials({ baseUrl: url, model: name, apiKey: key })
+  status.value = `已保存在本机，key ${maskKey(key)}`
+}
+
+function clear(): void {
+  clearCredentials()
+  apiKey.value = ''
+  status.value = '已清除本机凭据'
+}
+
+async function test(): Promise<void> {
+  const url = baseUrl.value.trim()
+  const name = model.value.trim()
+  const key = apiKey.value.trim()
+  if (!url || !name || !key) {
+    status.value = '三项都要填完整'
+    return
+  }
+  testing.value = true
+  status.value = '正在测试连接…'
+  try {
+    const content = await callChat(
+      toLlmConfig({ baseUrl: url, model: name, apiKey: key }),
+      '你是连通性测试助手，只回复两个字：可用',
+      '请回复“可用”。',
+    )
+    status.value = `连接成功：${content.slice(0, 20)}`
+  } catch (error) {
+    status.value = `连接失败：${error instanceof Error ? error.message : String(error)}`
+  } finally {
+    testing.value = false
+  }
+}
+
+function onSelect(event: Event): void {
+  const target = event.target
+  if (!(target instanceof HTMLInputElement)) return
   const value = target.value
   if (value === 'system' || value === 'light' || value === 'dark') {
-    theme.setPreference(value as ThemePreference)
+    theme.setPreference(value)
   }
 }
 </script>
@@ -59,6 +113,45 @@ function onSelect(event: Event): void {
       </p>
     </section>
 
+    <section class="card settings__card" aria-labelledby="llm-title">
+      <div class="section-head">
+        <h2 id="llm-title" class="section-title">模型凭据</h2>
+        <span class="section-note">只存在本机</span>
+      </div>
+
+      <template v-if="!isReadonly">
+        <p class="settings__text muted">
+          用你自己的 key 生成圆桌辩论。凭据只保存在本机浏览器，只会发送到你填写的接口地址，不经过本应用的任何服务器。
+        </p>
+        <div class="cred">
+          <label class="cred__row">
+            <span>接口地址</span>
+            <input v-model="baseUrl" class="cred__input" type="url" placeholder="https://api.deepseek.com/v1" />
+          </label>
+          <label class="cred__row">
+            <span>模型名</span>
+            <input v-model="model" class="cred__input" type="text" placeholder="deepseek-chat" />
+          </label>
+          <label class="cred__row">
+            <span>API key</span>
+            <input v-model="apiKey" class="cred__input" type="password" placeholder="sk-..." autocomplete="off" />
+          </label>
+        </div>
+        <div class="cred__actions">
+          <button type="button" class="cred__btn" @click="persist">保存</button>
+          <button type="button" class="cred__btn cred__btn--ghost" :disabled="testing" @click="test">
+            {{ testing ? '测试中…' : '测试连接' }}
+          </button>
+          <button type="button" class="cred__btn cred__btn--ghost" @click="clear">清除</button>
+        </div>
+        <p v-if="status" class="settings__text">{{ status }}</p>
+      </template>
+
+      <p v-else class="settings__readonly">
+        移动端为只读视图。模型凭据请在桌面端设置。
+      </p>
+    </section>
+
     <section class="card settings__card" aria-labelledby="data-title">
       <div class="section-head">
         <h2 id="data-title" class="section-title">数据源</h2>
@@ -73,7 +166,7 @@ function onSelect(event: Event): void {
     <section class="card settings__card" aria-labelledby="about-title">
       <div class="section-head">
         <h2 id="about-title" class="section-title">关于</h2>
-        <span class="section-note">v0.1.0</span>
+        <span class="section-note">v0.2.0</span>
       </div>
       <p class="settings__text muted">
         specScale 以规范为尺，以证据权衡。评分与结论来自公开财报与行情的本地计算，不构成任何投资建议。
@@ -108,6 +201,7 @@ function onSelect(event: Event): void {
 
 .settings__text {
   font-size: var(--text-sm);
+  margin-top: var(--space-2);
 }
 
 .settings__readonly {
@@ -156,5 +250,59 @@ function onSelect(event: Event): void {
 
 .theme-option__hint {
   font-size: var(--text-xs);
+}
+
+.cred {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.cred__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.cred__input {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cred__input:focus {
+  border-color: var(--color-accent);
+}
+
+.cred__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.cred__btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.cred__btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 767px) {
+  .cred__actions {
+    flex-direction: column;
+  }
 }
 </style>
