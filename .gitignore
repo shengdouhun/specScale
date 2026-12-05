@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dev-dist/
+.npm-cache/
+.pnpm-store/
+.rustup/
+.cargo/
+.rustup-init.sh
+src-tauri/target/
+src-tauri/gen/
+*.local
+.DS_Store
+coverage/
+.artifacts/
+.chrome-profile*/
