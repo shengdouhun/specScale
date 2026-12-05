@@ -13,3 +13,5 @@ src-tauri/gen/
 coverage/
 .artifacts/
 .chrome-profile*/
+.env
+.env.local
