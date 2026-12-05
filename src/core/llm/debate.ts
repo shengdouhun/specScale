@@ -52,7 +52,12 @@ function collectFacts(
   })
 }
 
-export async function callChat(config: LlmConfig, system: string, user: string): Promise<string> {
+export async function callChat(
+  config: LlmConfig,
+  system: string,
+  user: string,
+  options: { json?: boolean } = {},
+): Promise<string> {
   const response = await fetch(`${config.baseUrl}/chat/completions`, {
     method: 'POST',
     headers: {
@@ -67,7 +72,8 @@ export async function callChat(config: LlmConfig, system: string, user: string):
       ],
       temperature: 0.2,
       max_tokens: 700,
-      response_format: { type: 'json_object' },
+      // DeepSeek 要求 json_object 模式下提示里必须出现 json；连通性测试走普通文本
+      ...(options.json === false ? {} : { response_format: { type: 'json_object' } }),
     }),
     signal: AbortSignal.timeout(60_000),
   })

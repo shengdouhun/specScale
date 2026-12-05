@@ -59,6 +59,7 @@ async function test(): Promise<void> {
       toLlmConfig({ baseUrl: url, model: name, apiKey: key }),
       '你是连通性测试助手，只回复两个字：可用',
       '请回复“可用”。',
+      { json: false },
     )
     status.value = `连接成功：${content.slice(0, 20)}`
   } catch (error) {
