@@ -9,7 +9,7 @@ import { assembleScoredCompany } from '@/core/scorecard/assemble'
 import { evaluateTeacher } from '@/core/scorecard/evaluate'
 import { TEACHERS } from '@/core/scorecard/teachers'
 import type { ReportDocument } from '@/types/report'
-import { fetchAMarket, fetchMarket, fetchStatements } from '@/data/remote'
+import { fetchAMarket, fetchCompany, fetchMarket, fetchStatements } from '@/data/remote'
 
 const STORAGE_KEY = 'specscale.runtime.reports'
 const EVIDENCE_KEY = 'specscale.runtime.evidence'
@@ -79,13 +79,17 @@ export const useRuntimeReportStore = defineStore('runtimeReport', () => {
       const marketPromise = input.hkCode
         ? fetchMarket(input.hkCode)
         : fetchAMarket(input.aCode)
-      const [statements, market] = await Promise.all([fetchStatements(input.aCode), marketPromise])
+      const [statements, market, companyInfo] = await Promise.all([
+        fetchStatements(input.aCode),
+        marketPromise,
+        fetchCompany(input.aCode).catch(() => ({ name: null, industry: null })),
+      ])
 
       const company: CompanyRef = {
         name: input.name,
         hkCode: input.ticker,
         aCode: input.aCode,
-        industry: input.industry ?? '未知',
+        industry: input.industry ?? companyInfo.industry ?? '未知',
       }
 
       const factBase = buildFactBase(company, statements, new Date().toISOString())

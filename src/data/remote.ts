@@ -26,6 +26,16 @@ export async function searchStock(query: string): Promise<RemoteCandidate[]> {
   return invoke<RemoteCandidate[]>('search_stock', { query })
 }
 
+export interface RemoteCompany {
+  name: string | null
+  industry: string | null
+}
+
+export async function fetchCompany(aCode: string): Promise<RemoteCompany> {
+  ensureDesktop()
+  return invoke<RemoteCompany>('fetch_company', { aCode })
+}
+
 export async function fetchStatements(aCode: string): Promise<CompanyReports> {
   ensureDesktop()
   return invoke<CompanyReports>('fetch_statements', { aCode })

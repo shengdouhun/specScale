@@ -278,3 +278,29 @@ pub async fn fetch_a_market(a_code: String) -> Result<Value, String> {
         "source": format!("tencent:{prefix}{code}")
     }))
 }
+
+#[tauri::command]
+pub async fn fetch_company(a_code: String) -> Result<Value, String> {
+    let secucode = to_secucode(a_code.trim());
+    let filter_raw = format!("(SECUCODE=\"{secucode}\")");
+    let filter = urlencoding::encode(&filter_raw).into_owned();
+    let url = format!(
+        "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_F10_BASIC_ORGINFO&columns=ALL&pageNumber=1&pageSize=1&filter={filter}"
+    );
+    let payload: Value = get(&url)
+        .await?
+        .json()
+        .await
+        .map_err(|error| format!("公司信息解析失败：{error}"))?;
+    let row = payload
+        .get("result")
+        .and_then(|result| result.get("data"))
+        .and_then(|data| data.as_array())
+        .and_then(|rows| rows.first())
+        .ok_or_else(|| "公司信息为空".to_string())?;
+
+    Ok(serde_json::json!({
+        "name": row.get("SECURITY_NAME_ABBR").and_then(|value| value.as_str()),
+        "industry": row.get("INDUSTRYCSRC1").and_then(|value| value.as_str())
+    }))
+}
