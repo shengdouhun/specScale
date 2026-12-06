@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils'
+import { createPinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { describe, expect, it } from 'vitest'
 
@@ -14,7 +15,7 @@ async function mountAt(path: string) {
   })
   await router.push(path)
   await router.isReady()
-  return mount(ReportView, { global: { plugins: [router] } })
+  return mount(ReportView, { global: { plugins: [createPinia(), router] } })
 }
 
 describe('报告页真实数据', () => {

@@ -7,12 +7,14 @@ import { loadCredentials, toLlmConfig } from '@/core/llm/credentials'
 import { generateDebate } from '@/core/llm/debate'
 import { clearLocalDebate, loadEvidence, loadLocalDebate, saveLocalDebate } from '@/data/local'
 import { findReport, REPORT_INDEX } from '@/data/reports'
+import { useRuntimeReportStore } from '@/stores/runtimeReport'
 import type { DebateEntry } from '@/types/report'
 
 const route = useRoute()
 
+const runtime = useRuntimeReportStore()
 const ticker = computed(() => String(route.params.ticker ?? '').toUpperCase())
-const report = computed(() => findReport(ticker.value))
+const report = computed(() => runtime.get(ticker.value) ?? findReport(ticker.value))
 const available = computed(() => REPORT_INDEX.slice(0, 8))
 
 const localDebate = ref<DebateEntry[]>([])

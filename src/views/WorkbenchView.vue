@@ -4,9 +4,13 @@ import { useRouter } from 'vue-router'
 
 import { useViewport } from '@/composables/useViewport'
 import { CATALOG, searchCatalog } from '@/data/reports'
+import { isDesktop, searchStock } from '@/data/remote'
+import type { RemoteCandidate } from '@/data/remote'
+import { useRuntimeReportStore } from '@/stores/runtimeReport'
 
 const router = useRouter()
 const { isReadonly } = useViewport()
+const runtime = useRuntimeReportStore()
 
 const available = computed(() => CATALOG.filter((entry) => entry.hasReport))
 const pending = computed(() => CATALOG.filter((entry) => !entry.hasReport))
@@ -14,6 +18,58 @@ const pending = computed(() => CATALOG.filter((entry) => !entry.hasReport))
 const query = ref('')
 
 const matched = computed(() => searchCatalog(query.value))
+
+const candidates = ref<RemoteCandidate[]>([])
+const looking = ref(false)
+const remoteError = ref('')
+const generating = ref('')
+
+/** 把搜索结果里同名的 A 股与港股配成一对，缺一边就丢弃。 */
+const pairs = computed(() => {
+  const map = new Map<string, { name: string; aCode?: string; hkCode?: string }>()
+  for (const item of candidates.value) {
+    const entry = map.get(item.name) ?? { name: item.name }
+    if (item.market === 'A') entry.aCode = item.code
+    else entry.hkCode = item.code
+    map.set(item.name, entry)
+  }
+  return [...map.values()].filter((entry) => entry.aCode && entry.hkCode)
+})
+
+async function lookupOnline(): Promise<void> {
+  if (query.value.trim() === '') return
+  looking.value = true
+  remoteError.value = ''
+  candidates.value = []
+  try {
+    candidates.value = await searchStock(query.value.trim())
+    if (candidates.value.length === 0) {
+      remoteError.value = '没有找到匹配的公司，试试输入完整名称或代码'
+    }
+  } catch (error) {
+    remoteError.value = error instanceof Error ? error.message : String(error)
+  } finally {
+    looking.value = false
+  }
+}
+
+async function generateOnline(pair: { name: string; aCode?: string; hkCode?: string }): Promise<void> {
+  if (!pair.aCode || !pair.hkCode) return
+  generating.value = pair.hkCode
+  remoteError.value = ''
+  try {
+    const report = await runtime.generate({
+      ticker: pair.hkCode,
+      aCode: pair.aCode,
+      name: pair.name,
+    })
+    await router.push(`/report/${report.ticker}`)
+  } catch (error) {
+    remoteError.value = error instanceof Error ? error.message : String(error)
+  } finally {
+    generating.value = ''
+  }
+}
 
 function submit(): void {
   const only = matched.value[0]
@@ -58,7 +114,32 @@ const steps = [
         <button class="search__btn" type="submit">查找</button>
       </form>
       <p v-if="query && matched.length === 0" class="search__empty">
-        标的池里没有匹配项。当前只覆盖 24 只 A+H，纯港资与 A 股暂不支持。
+        标的池里没有匹配项。当前覆盖 24 只 A+H，其余可在线获取。
+      </p>
+
+      <section v-if="query && matched.length === 0 && isDesktop()" class="online">
+        <button type="button" class="online__btn" :disabled="looking" @click="lookupOnline">
+          {{ looking ? '正在检索…' : '在线获取这只股票' }}
+        </button>
+        <p v-if="remoteError" class="online__error">{{ remoteError }}</p>
+        <ul v-if="pairs.length > 0" class="online__list">
+          <li v-for="pair in pairs" :key="pair.name" class="online__item">
+            <span class="online__name">{{ pair.name }}</span>
+            <span class="faint num">{{ pair.hkCode }} / {{ pair.aCode }}</span>
+            <button
+              type="button"
+              class="online__pick"
+              :disabled="generating === pair.hkCode"
+              @click="generateOnline(pair)"
+            >
+              {{ generating === pair.hkCode ? '生成中…' : '生成报告' }}
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <p v-else-if="query && matched.length === 0" class="search__empty">
+        在线获取只在桌面端可用，手机端为只读。
       </p>
 
       <ul class="catalog">
@@ -149,6 +230,63 @@ const steps = [
   background: var(--color-accent);
   color: var(--color-accent-contrast);
   font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.online {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.online__btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.online__btn:disabled {
+  opacity: 0.6;
+}
+
+.online__error {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-negative);
+}
+
+.online__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.online__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.online__name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.online__pick {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
