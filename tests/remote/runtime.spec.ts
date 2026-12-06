@@ -10,6 +10,7 @@ vi.mock('@/data/remote', () => {
   return {
     isDesktop: () => true,
     searchStock: vi.fn(async () => []),
+    fetchCompany: vi.fn(async () => ({ name: '海螺水泥', industry: '建材' })),
     fetchStatements: vi.fn(async () => ({
       balance: load('balance'),
       income: load('income'),
