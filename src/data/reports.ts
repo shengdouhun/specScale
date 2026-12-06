@@ -47,3 +47,16 @@ export const CATALOG: CatalogEntry[] = universe.map((entry) => ({
   industry: entry.industry,
   hasReport: Boolean(findReport(entry.hkCode)),
 }))
+
+/** 按名称或代码过滤有报告的标的。空关键词返回全部。 */
+export function searchCatalog(query: string): CatalogEntry[] {
+  const keyword = query.trim().toLowerCase()
+  const pool = CATALOG.filter((entry) => entry.hasReport)
+  if (!keyword) return pool
+  return pool.filter(
+    (entry) =>
+      entry.name.toLowerCase().includes(keyword) ||
+      entry.hkCode.includes(keyword) ||
+      entry.aCode.includes(keyword),
+  )
+}

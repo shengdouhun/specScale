@@ -1,10 +1,26 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-import { CATALOG } from '@/data/reports'
+import { useViewport } from '@/composables/useViewport'
+import { CATALOG, searchCatalog } from '@/data/reports'
+
+const router = useRouter()
+const { isReadonly } = useViewport()
 
 const available = computed(() => CATALOG.filter((entry) => entry.hasReport))
 const pending = computed(() => CATALOG.filter((entry) => !entry.hasReport))
+
+const query = ref('')
+
+const matched = computed(() => searchCatalog(query.value))
+
+function submit(): void {
+  const only = matched.value[0]
+  if (matched.value.length === 1 && only) {
+    void router.push(`/report/${only.hkCode}`)
+  }
+}
 
 const steps = [
   { id: '01', name: '事实底座', description: '财报字段逐项溯源，标注可信度' },
@@ -31,8 +47,22 @@ const steps = [
         <span class="section-note">{{ available.length }} 只有报告 · 共 {{ CATALOG.length }} 只</span>
       </div>
 
+      <form v-if="!isReadonly" class="search" @submit.prevent="submit">
+        <input
+          v-model="query"
+          class="search__input"
+          type="search"
+          placeholder="输入股票名称或代码，例如 平安 / 00914 / 601318"
+          autocomplete="off"
+        />
+        <button class="search__btn" type="submit">查找</button>
+      </form>
+      <p v-if="query && matched.length === 0" class="search__empty">
+        标的池里没有匹配项。当前只覆盖 24 只 A+H，纯港资与 A 股暂不支持。
+      </p>
+
       <ul class="catalog">
-        <li v-for="entry in available" :key="entry.hkCode">
+        <li v-for="entry in matched" :key="entry.hkCode">
           <RouterLink class="catalog__item" :to="`/report/${entry.hkCode}`">
             <span class="catalog__name">{{ entry.name }}</span>
             <span class="catalog__meta faint">
@@ -90,6 +120,42 @@ const steps = [
 
 .start {
   padding: var(--space-5);
+}
+
+.search {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.search__input:focus {
+  border-color: var(--color-accent);
+}
+
+.search__btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.search__empty {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .catalog {
