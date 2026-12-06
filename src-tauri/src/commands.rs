@@ -236,30 +236,45 @@ pub async fn fetch_a_market(a_code: String) -> Result<Value, String> {
     if code.len() != 6 {
         return Err("A 股代码必须是 6 位".into());
     }
-    let prefix = if code.starts_with('6') { "1" } else { "0" };
-    let url = format!(
-        "https://push2.eastmoney.com/api/qt/stock/get?secid={prefix}.{code}&fields=f43,f116,f162,f167"
-    );
-    let payload: Value = get(&url)
+    // 东财 push2 对非浏览器 TLS 指纹会直接断连（实测），改用腾讯行情，与港股同源。
+    let prefix = if code.starts_with('6') { "sh" } else { "sz" };
+    let url = format!("https://qt.gtimg.cn/q={prefix}{code}");
+    let bytes = get(&url)
         .await?
-        .json()
+        .bytes()
         .await
-        .map_err(|error| format!("行情解析失败：{error}"))?;
+        .map_err(|error| format!("行情读取失败：{error}"))?;
+    let (text, _, _) = encoding_rs::GBK.decode(&bytes);
 
-    let data = payload
-        .get("data")
-        .filter(|value| !value.is_null())
-        .ok_or_else(|| "行情返回空数据".to_string())?;
+    let body = text
+        .split("=\"")
+        .nth(1)
+        .ok_or_else(|| "行情格式异常".to_string())?
+        .trim_end_matches(|c| c == '"' || c == ';' || c == '\n')
+        .to_string();
+    let parts: Vec<&str> = body.split('~').collect();
+    if parts.len() < 60 {
+        return Err(format!("行情字段不足（{}）", parts.len()));
+    }
+    if parts.get(2).map(|value| value.trim()) != Some(code) {
+        return Err(format!("代码不匹配：期望 {code}"));
+    }
 
-    let num = |key: &str| data.get(key).and_then(|value| value.as_f64());
+    let num = |index: usize| -> Option<f64> {
+        parts
+            .get(index)
+            .map(|raw| raw.trim())
+            .filter(|raw| !raw.is_empty() && *raw != "-")
+            .and_then(|raw| raw.parse::<f64>().ok())
+    };
 
     Ok(serde_json::json!({
         "aCode": code,
-        "price": num("f43").map(|value| value / 100.0),
-        "marketCap": num("f116"),
-        "pe": num("f162").map(|value| value / 100.0),
-        "pb": num("f167").map(|value| value / 100.0),
+        "price": num(3),
+        "pe": num(39),
+        "marketCap": num(45).map(|value| value * 1e8),
+        "pb": num(46),
         "currency": "CNY",
-        "source": format!("eastmoney:{prefix}.{code}")
+        "source": format!("tencent:{prefix}{code}")
     }))
 }
