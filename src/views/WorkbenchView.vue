@@ -45,6 +45,10 @@ async function lookupOnline(): Promise<void> {
     candidates.value = await searchStock(query.value.trim())
     if (candidates.value.length === 0) {
       remoteError.value = '没有找到匹配的公司，试试输入完整名称或代码'
+    } else if (pairs.value.length === 0) {
+      const first = candidates.value[0]
+      const label = first ? `${first.name}（${first.code}）` : '这家公司'
+      remoteError.value = `${label} 只有港股代码，缺少 A 股财报数据，暂不支持在线生成`
     }
   } catch (error) {
     remoteError.value = error instanceof Error ? error.message : String(error)
