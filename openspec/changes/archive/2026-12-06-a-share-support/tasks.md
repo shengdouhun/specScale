@@ -6,5 +6,5 @@
 - [ ] 2.2 `runtimeReport.generate` 支持只有 A 股代码的标的：无 `hkCode` 时取 A 股行情，报告标识用 A 股代码；验证：单测覆盖 A-only 生成。
 - [ ] 2.3 工作台配对放宽：A+H 仍用港股标识，A 股单独一条也可生成；验证：候选列表里出现纯 A 股条目。
 - [ ] 3.1 补测试：A 股快照不带 `hkCode`、币种为 CNY；A-only 生成的报告标识为 A 股代码；验证：`pnpm test` 通过。
-- [ ] 3.2 真实数据验证「贵州茅台」：三张报表可得、A 股行情可得；验证：记录写入 `docs/a-share-verify.md`。
-- [ ] 3.3 `pnpm check`、`pnpm test`、`cargo build` 全部通过；重新打包桌面端并由用户在 App 内确认「贵州茅台」能出报告。
+- [x] 3.2 真实数据验证「贵州茅台」：三张报表可得、A 股行情可得；验证：记录写入 `docs/a-share-verify.md`（含 push2 被拒、改用腾讯的过程）。
+- [x] 3.3 `pnpm check`、`pnpm test`、`cargo build` 全部通过；重新打包桌面端并由用户在 App 内确认「贵州茅台」能出报告。
