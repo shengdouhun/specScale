@@ -1,9 +1,18 @@
-import { CONFIDENCE_AUDITED_ANNUAL } from '../../src/core/facts/confidence'
-import { deriveFacts } from '../../src/core/facts/derive'
-import { BASE_FACT_IDS, FACT_SPECS } from '../../src/core/facts/ids'
-import type { BaseFactId } from '../../src/core/facts/ids'
-import type { CompanyRef, FactBase, FactSeries } from '../../src/core/facts/types'
-import type { CompanyReports, RawReport } from './adapters/eastmoney'
+import { CONFIDENCE_AUDITED_ANNUAL } from './confidence'
+import { deriveFacts } from './derive'
+import { BASE_FACT_IDS, FACT_SPECS } from './ids'
+import type { BaseFactId } from './ids'
+import type { CompanyRef, FactBase, FactSeries } from './types'
+export interface RawReport {
+  reportName: string
+  rows: Record<string, unknown>[]
+}
+
+export interface CompanyReports {
+  balance: RawReport
+  income: RawReport
+  cashflow: RawReport
+}
 
 type Statement = 'balance' | 'income' | 'cashflow'
 

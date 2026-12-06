@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import type { CompanyRef } from '../../src/core/facts/types'
 import { validateFactBase } from '../../src/core/facts/validate'
 import { fetchAllReports } from './adapters/eastmoney'
-import { buildFactBase } from './normalize'
+import { buildFactBase } from '../../src/core/facts/normalize'
 import { serializeFactBase } from './snapshot'
 
 const ROOT = process.cwd()

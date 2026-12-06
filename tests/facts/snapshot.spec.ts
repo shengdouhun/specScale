@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import type { RawReport } from '../../scripts/facts/adapters/eastmoney'
-import { buildFactBase } from '../../scripts/facts/normalize'
+import { buildFactBase } from '@/core/facts/normalize'
 import { serializeFactBase } from '../../scripts/facts/snapshot'
 
 const COMPANY = {

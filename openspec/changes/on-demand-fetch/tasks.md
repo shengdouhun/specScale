@@ -3,7 +3,7 @@
 - [x] 1.1 验证搜索接口：确认能否用公开参数按中文名返回 A/H 代码；验证：用「中国平安」实跑一次，拿到 `601318` 与 `02318`（沪A 市场号 1、港股 116，可据此过滤期货与 -R 噪音）。
 - [x] 1.2 Rust 侧新增 `reqwest` 与 `commands.rs`，实现 `fetch_statements` 与 `fetch_market`；验证：`cargo build` 通过，命令已注册到 `invoke_handler`。
 - [x] 1.3 实现 `search_stock` 命令；验证：`cargo build` 通过，候选按类型过滤，A/H 市场标注正确。
-- [ ] 2.1 把 `normalize` 核心逻辑从 `scripts/facts/` 移到 `src/core/facts/`，构建脚本改为 import；验证：`pnpm facts:fetch` 产出的快照与移动前逐字节一致。
+- [x] 2.1 把 `normalize` 核心逻辑从 `scripts/facts/` 移到 `src/core/facts/`，构建脚本改为 import；验证：fixture 单测通过、`pnpm facts:check` 24 份快照全部通过（未重新抓取，避免 `fetchedAt` 造成假差异）。
 - [ ] 2.2 新增 `src/data/remote.ts` 封装三个 invoke 调用与错误映射；验证：`pnpm check` 通过，非 Tauri 环境下返回"不支持"而不是抛异常。
 - [ ] 2.3 新增 `src/stores/runtimeReport.ts`：现场生成、缓存、清除；验证：单测覆盖生成与清除。
 - [ ] 3.1 工作台搜索支持"本地未命中 → 在线获取"：显示候选、确认后生成；验证：输入池外公司名能看到候选与生成按钮。
