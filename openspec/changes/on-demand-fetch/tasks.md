@@ -1,0 +1,19 @@
+# Tasks
+
+- [x] 1.1 验证搜索接口：确认能否用公开参数按中文名返回 A/H 代码；验证：用「中国平安」实跑一次，拿到 `601318` 与 `02318`（沪A 市场号 1、港股 116，可据此过滤期货与 -R 噪音）。
+- [ ] 1.2 Rust 侧新增 `reqwest` 与 `commands.rs`，实现 `fetch_statements` 与 `fetch_market`；验证：`cargo build` 通过，命令注册后可在调试窗口调用。
+- [ ] 1.3 实现 `search_stock` 命令；验证：`cargo build` 通过，返回候选含名称与两个代码。
+- [ ] 2.1 把 `normalize` 核心逻辑从 `scripts/facts/` 移到 `src/core/facts/`，构建脚本改为 import；验证：`pnpm facts:fetch` 产出的快照与移动前逐字节一致。
+- [ ] 2.2 新增 `src/data/remote.ts` 封装三个 invoke 调用与错误映射；验证：`pnpm check` 通过，非 Tauri 环境下返回"不支持"而不是抛异常。
+- [ ] 2.3 新增 `src/stores/runtimeReport.ts`：现场生成、缓存、清除；验证：单测覆盖生成与清除。
+- [ ] 3.1 工作台搜索支持"本地未命中 → 在线获取"：显示候选、确认后生成；验证：输入池外公司名能看到候选与生成按钮。
+- [ ] 3.2 报告页优先读临时报告，其次读打包快照；验证：现场生成的代码可打开报告并显示五个区块。
+- [ ] 3.3 PWA 下隐藏在线入口并说明原因；验证：浏览器构建中入口不可见。
+- [ ] 4.1 端到端：在桌面端输入一只池外 A+H 公司，生成报告并核对关键字段与年报一致；验证：结论写入 `docs/remote-fetch-verify.md`。
+- [ ] 4.2 验证临时报告不污染仓库：生成前后 `git status` 无变化；验证：命令输出对比。
+- [ ] 4.3 `pnpm check`、`pnpm test`、`cargo build` 全部通过；验证：三条命令零退出码。
+
+## Workflow follow-up
+
+- 完成后归档 `on-demand-fetch`，主规格新增 `remote-fetch`。
+- 搜索接口若不可用，1.1 结论要回写进 design 的风险项，并退化为只支持代码输入。
