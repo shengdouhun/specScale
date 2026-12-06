@@ -1,0 +1,91 @@
+import { defineStore } from 'pinia'
+import { computed, ref } from 'vue'
+
+import { buildFactBase } from '@/core/facts/normalize'
+import type { CompanyRef } from '@/core/facts/types'
+import { composeReport } from '@/core/report/compose'
+import { assembleScoredCompany } from '@/core/scorecard/assemble'
+import { evaluateTeacher } from '@/core/scorecard/evaluate'
+import { TEACHERS } from '@/core/scorecard/teachers'
+import type { ReportDocument } from '@/types/report'
+import { fetchMarket, fetchStatements } from '@/data/remote'
+
+const STORAGE_KEY = 'specscale.runtime.reports'
+
+function readCache(): Record<string, ReportDocument> {
+  if (typeof window === 'undefined') return {}
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    return raw ? (JSON.parse(raw) as Record<string, ReportDocument>) : {}
+  } catch {
+    return {}
+  }
+}
+
+export const useRuntimeReportStore = defineStore('runtimeReport', () => {
+  const reports = ref<Record<string, ReportDocument>>(readCache())
+  const busy = ref(false)
+  const error = ref('')
+
+  const count = computed(() => Object.keys(reports.value).length)
+
+  function persist(): void {
+    if (typeof window === 'undefined') return
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(reports.value))
+    } catch {
+      // 容量不足时只保留内存态，不影响本次查看
+    }
+  }
+
+  function get(ticker: string): ReportDocument | undefined {
+    return reports.value[ticker.toUpperCase()]
+  }
+
+  async function generate(input: {
+    ticker: string
+    aCode: string
+    name: string
+    industry?: string
+  }): Promise<ReportDocument> {
+    busy.value = true
+    error.value = ''
+    try {
+      const [statements, market] = await Promise.all([
+        fetchStatements(input.aCode),
+        fetchMarket(input.ticker),
+      ])
+
+      const company: CompanyRef = {
+        name: input.name,
+        hkCode: input.ticker,
+        aCode: input.aCode,
+        industry: input.industry ?? '未知',
+      }
+
+      const factBase = buildFactBase(company, statements, new Date().toISOString())
+      const outcomes = TEACHERS.map((teacher) => evaluateTeacher(teacher, factBase, market))
+      const scored = assembleScoredCompany(factBase, market, outcomes)
+      const report = composeReport(factBase, scored, market)
+
+      reports.value = { ...reports.value, [report.ticker]: report }
+      persist()
+      return report
+    } catch (caught) {
+      error.value = caught instanceof Error ? caught.message : String(caught)
+      throw caught
+    } finally {
+      busy.value = false
+    }
+  }
+
+  function clear(ticker: string): void {
+    const key = ticker.toUpperCase()
+    const next = { ...reports.value }
+    delete next[key]
+    reports.value = next
+    persist()
+  }
+
+  return { reports, busy, error, count, get, generate, clear }
+})

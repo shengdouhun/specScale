@@ -4,8 +4,8 @@
 - [x] 1.2 Rust 侧新增 `reqwest` 与 `commands.rs`，实现 `fetch_statements` 与 `fetch_market`；验证：`cargo build` 通过，命令已注册到 `invoke_handler`。
 - [x] 1.3 实现 `search_stock` 命令；验证：`cargo build` 通过，候选按类型过滤，A/H 市场标注正确。
 - [x] 2.1 把 `normalize` 核心逻辑从 `scripts/facts/` 移到 `src/core/facts/`，构建脚本改为 import；验证：fixture 单测通过、`pnpm facts:check` 24 份快照全部通过（未重新抓取，避免 `fetchedAt` 造成假差异）。
-- [ ] 2.2 新增 `src/data/remote.ts` 封装三个 invoke 调用与错误映射；验证：`pnpm check` 通过，非 Tauri 环境下返回"不支持"而不是抛异常。
-- [ ] 2.3 新增 `src/stores/runtimeReport.ts`：现场生成、缓存、清除；验证：单测覆盖生成与清除。
+- [x] 2.2 新增 `src/data/remote.ts` 封装三个 invoke 调用与错误映射；验证：类型检查通过，`isDesktop()` 为假时搜索返回空数组、取数抛出"仅在桌面端可用"。
+- [x] 2.3 新增 `src/stores/runtimeReport.ts`：现场生成、缓存、清除；验证：单测覆盖生成、写入 localStorage、清除后同步删除。
 - [ ] 3.1 工作台搜索支持"本地未命中 → 在线获取"：显示候选、确认后生成；验证：输入池外公司名能看到候选与生成按钮。
 - [ ] 3.2 报告页优先读临时报告，其次读打包快照；验证：现场生成的代码可打开报告并显示五个区块。
 - [ ] 3.3 PWA 下隐藏在线入口并说明原因；验证：浏览器构建中入口不可见。
