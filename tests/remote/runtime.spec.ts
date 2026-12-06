@@ -15,6 +15,16 @@ vi.mock('@/data/remote', () => {
       income: load('income'),
       cashflow: load('cashflow'),
     })),
+    fetchAMarket: vi.fn(async () => ({
+      aCode: '600585',
+      price: 30,
+      marketCap: 150_000_000_000,
+      pe: 20,
+      pb: 1.5,
+      currency: 'CNY',
+      asOf: '2026-12-06',
+      source: 'test:a',
+    })),
     fetchMarket: vi.fn(async () => ({
       hkCode: '00914',
       aCode: '600585',
@@ -42,6 +52,7 @@ describe('运行时现场报告', () => {
     const report = await store.generate({
       ticker: '00914',
       aCode: '600585',
+      hkCode: '00914',
       name: '海螺水泥',
       industry: '建材',
     })
@@ -52,6 +63,18 @@ describe('运行时现场报告', () => {
     const cached = JSON.parse(window.localStorage.getItem('specscale.runtime.reports') ?? '{}')
     expect(Object.keys(cached)).toContain('00914')
     expect(store.getEvidence('00914')?.market.pb).toBe(0.41)
+  })
+
+  it('纯 A 股标的也能生成，标识用 A 股代码', async () => {
+    const store = useRuntimeReportStore()
+    const report = await store.generate({
+      ticker: '600585',
+      aCode: '600585',
+      name: '海螺水泥',
+    })
+
+    expect(report.ticker).toBe('600585')
+    expect(store.getEvidence('600585')?.market.currency).toBe('CNY')
   })
 
   it('清除后本机缓存同步删除', async () => {

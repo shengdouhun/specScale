@@ -24,7 +24,7 @@ describe.skipIf(files.length === 0)('行情快照', () => {
   it('字段齐全且币种为 HKD', () => {
     for (const file of files) {
       const snapshot = load(file)
-      expect(snapshot.hkCode).toMatch(/^\d{5}$/)
+      expect(snapshot.hkCode ?? '').toMatch(/^\d{5}$/)
       expect(snapshot.aCode).toMatch(/^\d{6}$/)
       expect(snapshot.currency).toBe('HKD')
       expect(snapshot.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/)

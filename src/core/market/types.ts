@@ -6,8 +6,8 @@
  */
 
 export interface MarketSnapshot {
-  /** 港股代码，5 位 */
-  hkCode: string
+  /** 港股代码，5 位；纯 A 股标的没有这个字段 */
+  hkCode?: string
   /** 对应 A 股代码，6 位 */
   aCode: string
   /** H 股最新价（港元） */
@@ -18,7 +18,7 @@ export interface MarketSnapshot {
   pe: number | null
   /** 市净率 */
   pb: number | null
-  currency: 'HKD'
+  currency: 'HKD' | 'CNY'
   /** 行情日期，YYYY-MM-DD */
   asOf: string
   /** 来源标识 */

@@ -229,3 +229,37 @@ pub async fn fetch_market(hk_code: String) -> Result<Value, String> {
         "source": format!("tencent:hk{code}")
     }))
 }
+
+#[tauri::command]
+pub async fn fetch_a_market(a_code: String) -> Result<Value, String> {
+    let code = a_code.trim();
+    if code.len() != 6 {
+        return Err("A 股代码必须是 6 位".into());
+    }
+    let prefix = if code.starts_with('6') { "1" } else { "0" };
+    let url = format!(
+        "https://push2.eastmoney.com/api/qt/stock/get?secid={prefix}.{code}&fields=f43,f116,f162,f167"
+    );
+    let payload: Value = get(&url)
+        .await?
+        .json()
+        .await
+        .map_err(|error| format!("行情解析失败：{error}"))?;
+
+    let data = payload
+        .get("data")
+        .filter(|value| !value.is_null())
+        .ok_or_else(|| "行情返回空数据".to_string())?;
+
+    let num = |key: &str| data.get(key).and_then(|value| value.as_f64());
+
+    Ok(serde_json::json!({
+        "aCode": code,
+        "price": num("f43").map(|value| value / 100.0),
+        "marketCap": num("f116"),
+        "pe": num("f162").map(|value| value / 100.0),
+        "pb": num("f167").map(|value| value / 100.0),
+        "currency": "CNY",
+        "source": format!("eastmoney:{prefix}.{code}")
+    }))
+}

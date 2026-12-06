@@ -11,7 +11,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::search_stock,
             commands::fetch_statements,
-            commands::fetch_market
+            commands::fetch_market,
+            commands::fetch_a_market
         ])
         // 页面加载日志：桌面端出白屏时，先看这一行有没有打出来。
         .on_page_load(|_webview, payload| {

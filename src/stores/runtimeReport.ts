@@ -9,7 +9,7 @@ import { assembleScoredCompany } from '@/core/scorecard/assemble'
 import { evaluateTeacher } from '@/core/scorecard/evaluate'
 import { TEACHERS } from '@/core/scorecard/teachers'
 import type { ReportDocument } from '@/types/report'
-import { fetchMarket, fetchStatements } from '@/data/remote'
+import { fetchAMarket, fetchMarket, fetchStatements } from '@/data/remote'
 
 const STORAGE_KEY = 'specscale.runtime.reports'
 const EVIDENCE_KEY = 'specscale.runtime.evidence'
@@ -69,16 +69,17 @@ export const useRuntimeReportStore = defineStore('runtimeReport', () => {
   async function generate(input: {
     ticker: string
     aCode: string
+    hkCode?: string
     name: string
     industry?: string
   }): Promise<ReportDocument> {
     busy.value = true
     error.value = ''
     try {
-      const [statements, market] = await Promise.all([
-        fetchStatements(input.aCode),
-        fetchMarket(input.ticker),
-      ])
+      const marketPromise = input.hkCode
+        ? fetchMarket(input.hkCode)
+        : fetchAMarket(input.aCode)
+      const [statements, market] = await Promise.all([fetchStatements(input.aCode), marketPromise])
 
       const company: CompanyRef = {
         name: input.name,

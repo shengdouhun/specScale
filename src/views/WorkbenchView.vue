@@ -33,7 +33,7 @@ const pairs = computed(() => {
     else entry.hkCode = item.code
     map.set(item.name, entry)
   }
-  return [...map.values()].filter((entry) => entry.aCode && entry.hkCode)
+  return [...map.values()].filter((entry) => entry.aCode)
 })
 
 async function lookupOnline(): Promise<void> {
@@ -54,13 +54,15 @@ async function lookupOnline(): Promise<void> {
 }
 
 async function generateOnline(pair: { name: string; aCode?: string; hkCode?: string }): Promise<void> {
-  if (!pair.aCode || !pair.hkCode) return
-  generating.value = pair.hkCode
+  if (!pair.aCode) return
+  const ticker = pair.hkCode ?? pair.aCode
+  generating.value = ticker
   remoteError.value = ''
   try {
     const report = await runtime.generate({
-      ticker: pair.hkCode,
+      ticker,
       aCode: pair.aCode,
+      ...(pair.hkCode ? { hkCode: pair.hkCode } : {}),
       name: pair.name,
     })
     await router.push(`/report/${report.ticker}`)
@@ -125,14 +127,14 @@ const steps = [
         <ul v-if="pairs.length > 0" class="online__list">
           <li v-for="pair in pairs" :key="pair.name" class="online__item">
             <span class="online__name">{{ pair.name }}</span>
-            <span class="faint num">{{ pair.hkCode }} / {{ pair.aCode }}</span>
+            <span class="faint num">{{ pair.hkCode ? pair.hkCode + ' / ' + pair.aCode : pair.aCode }}</span>
             <button
               type="button"
               class="online__pick"
-              :disabled="generating === pair.hkCode"
+              :disabled="generating === (pair.hkCode ?? pair.aCode)"
               @click="generateOnline(pair)"
             >
-              {{ generating === pair.hkCode ? '生成中…' : '生成报告' }}
+              {{ generating === (pair.hkCode ?? pair.aCode) ? '生成中…' : '生成报告' }}
             </button>
           </li>
         </ul>

@@ -41,6 +41,25 @@ interface RawQuote {
   source: string
 }
 
+interface RawAMarket {
+  aCode: string
+  price: number | null
+  pe: number | null
+  pb: number | null
+  marketCap: number | null
+  currency: 'CNY'
+  source: string
+}
+
+export async function fetchAMarket(aCode: string): Promise<MarketSnapshot> {
+  ensureDesktop()
+  const quote = await invoke<RawAMarket>('fetch_a_market', { aCode })
+  return {
+    ...quote,
+    asOf: new Date().toISOString().slice(0, 10),
+  }
+}
+
 export async function fetchMarket(hkCode: string): Promise<MarketSnapshot> {
   ensureDesktop()
   const quote = await invoke<RawQuote>('fetch_market', { hkCode })
