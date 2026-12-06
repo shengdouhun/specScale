@@ -7,6 +7,7 @@ import { loadCredentials, toLlmConfig } from '@/core/llm/credentials'
 import { generateDebate } from '@/core/llm/debate'
 import { clearLocalDebate, loadEvidence, loadLocalDebate, saveLocalDebate } from '@/data/local'
 import { findReport, REPORT_INDEX } from '@/data/reports'
+import { buildReportHints } from '@/core/report/hints'
 import { useRuntimeReportStore } from '@/stores/runtimeReport'
 import type { DebateEntry } from '@/types/report'
 
@@ -29,6 +30,12 @@ watch(
   },
   { immediate: true },
 )
+
+const hints = computed(() => {
+  const evidence = runtime.getEvidence(ticker.value)
+  if (!evidence) return []
+  return buildReportHints(evidence.facts.company.industry, evidence.market.currency)
+})
 
 const displayed = computed(() => {
   const base = report.value
@@ -99,6 +106,7 @@ function clearGenerated(): void {
           <p class="report-head__meta muted">
             <span class="num">{{ displayed.ticker }}</span> · 数据截止 {{ displayed.asOf }}
           </p>
+          <p v-for="hint in hints" :key="hint.id" class="report-head__note">{{ hint.text }}</p>
         </div>
         <span class="report-head__demo">事实 · 评分 · 行情</span>
       </header>
@@ -163,6 +171,12 @@ function clearGenerated(): void {
 .report-head__meta {
   font-size: var(--text-sm);
   margin-top: var(--space-1);
+}
+
+.report-head__note {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-warning);
 }
 
 .report-head__demo {
