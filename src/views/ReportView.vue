@@ -54,7 +54,7 @@ async function generate(): Promise<void> {
   generating.value = true
   message.value = '正在生成，通常需要十几秒…'
   try {
-    const evidence = await loadEvidence(ticker.value)
+    const evidence = runtime.getEvidence(ticker.value) ?? (await loadEvidence(ticker.value))
     if (!evidence) {
       message.value = '缺少该标的的事实或行情数据'
       return

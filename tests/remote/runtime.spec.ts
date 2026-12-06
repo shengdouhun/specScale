@@ -51,6 +51,7 @@ describe('运行时现场报告', () => {
     expect(store.get('00914')?.companyName).toBe('海螺水泥')
     const cached = JSON.parse(window.localStorage.getItem('specscale.runtime.reports') ?? '{}')
     expect(Object.keys(cached)).toContain('00914')
+    expect(store.getEvidence('00914')?.market.pb).toBe(0.41)
   })
 
   it('清除后本机缓存同步删除', async () => {
@@ -61,5 +62,6 @@ describe('运行时现场报告', () => {
     expect(store.get('00914')).toBeUndefined()
     const cached = JSON.parse(window.localStorage.getItem('specscale.runtime.reports') ?? '{}')
     expect(Object.keys(cached)).not.toContain('00914')
+    expect(store.getEvidence('00914')).toBeUndefined()
   })
 })
