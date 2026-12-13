@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import type { CompanyRef, FactBase } from '../../src/core/facts/types'
+import type { ReportDocument } from '../../src/types/report'
 import type { MarketSnapshot } from '../../src/core/market/types'
 import { composeReport, serializeReport } from '../../src/core/report/compose'
 import type { ScoredCompany } from '../../src/core/scorecard/assemble'
@@ -54,12 +55,21 @@ function main(): void {
       const scored = readJson<ScoredCompany>(scoresPath)
       const market = readJson<MarketSnapshot>(marketPath)
 
-      const report = composeReport(factBase, scored, market)
-      writeFileSync(
-        resolve(OUTPUT_DIR, `${company.hkCode}.json`),
-        serializeReport(report),
-        'utf8',
-      )
+      const composed = composeReport(factBase, scored, market)
+
+      // 重建报告时保留已有的辩论内容，避免覆盖掉 debate:build 的产物
+      const outputPath = resolve(OUTPUT_DIR, `${company.hkCode}.json`)
+      let preserved: ReportDocument['debate'] = []
+      if (existsSync(outputPath)) {
+        try {
+          const previous = JSON.parse(readFileSync(outputPath, 'utf8')) as ReportDocument
+          preserved = Array.isArray(previous.debate) ? previous.debate : []
+        } catch {
+          preserved = []
+        }
+      }
+      const report: ReportDocument = { ...composed, debate: preserved }
+      writeFileSync(outputPath, serializeReport(report), 'utf8')
 
       const summary = report.conclusion.masters
         .map((master) => `${master.masterId}=${master.verdict}`)
