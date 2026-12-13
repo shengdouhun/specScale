@@ -33,7 +33,7 @@ const pairs = computed(() => {
     else entry.hkCode = item.code
     map.set(item.name, entry)
   }
-  return [...map.values()].filter((entry) => entry.aCode)
+  return [...map.values()].filter((entry) => entry.aCode || entry.hkCode)
 })
 
 async function lookupOnline(): Promise<void> {
@@ -45,10 +45,6 @@ async function lookupOnline(): Promise<void> {
     candidates.value = await searchStock(query.value.trim())
     if (candidates.value.length === 0) {
       remoteError.value = '没有找到匹配的公司，试试输入完整名称或代码'
-    } else if (pairs.value.length === 0) {
-      const first = candidates.value[0]
-      const label = first ? `${first.name}（${first.code}）` : '这家公司'
-      remoteError.value = `${label} 只有港股代码，缺少 A 股财报数据，暂不支持在线生成`
     }
   } catch (error) {
     remoteError.value = error instanceof Error ? error.message : String(error)
@@ -58,14 +54,14 @@ async function lookupOnline(): Promise<void> {
 }
 
 async function generateOnline(pair: { name: string; aCode?: string; hkCode?: string }): Promise<void> {
-  if (!pair.aCode) return
-  const ticker = pair.hkCode ?? pair.aCode
+  if (!pair.aCode && !pair.hkCode) return
+  const ticker = pair.hkCode ?? pair.aCode ?? ''
   generating.value = ticker
   remoteError.value = ''
   try {
     const report = await runtime.generate({
       ticker,
-      aCode: pair.aCode,
+      ...(pair.aCode ? { aCode: pair.aCode } : {}),
       ...(pair.hkCode ? { hkCode: pair.hkCode } : {}),
       name: pair.name,
     })

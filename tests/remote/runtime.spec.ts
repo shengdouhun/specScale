@@ -11,6 +11,52 @@ vi.mock('@/data/remote', () => {
     isDesktop: () => true,
     searchStock: vi.fn(async () => []),
     fetchCompany: vi.fn(async () => ({ name: '海螺水泥', industry: '建材' })),
+    fetchHkStatements: vi.fn(async () => {
+      const row = (code: string, name: string, amount: number) => ({
+        REPORT_DATE: '2025-12-31 00:00:00',
+        FISCAL_YEAR: 2025,
+        STD_ITEM_CODE: code,
+        ITEM_NAME: name,
+        AMOUNT: amount,
+        CURRENCY: '人民币',
+      })
+      return {
+        balance: {
+          reportName: 'RPT_HKF10_FN_BALANCE',
+          monthly: false,
+          rows: [
+            row('004009999', '总资产', 1000),
+            row('004025999', '总负债', 600),
+            row('004036999', '总权益', 400),
+            row('004002010', '现金及等价物', 100),
+            row('004002001', '存货', 50),
+            row('004002003', '应收帐款', 80),
+            row('004001002', '物业厂房及设备', 200),
+          ],
+        },
+        income: {
+          reportName: 'RPT_HKF10_FN_INCOME',
+          rows: [
+            row('004001001', '营业额', 500),
+            row('004005002', '销售成本', 300),
+            row('004010999', '经营溢利', 80),
+            row('004011999', '除税前溢利', 70),
+            row('004012001', '税项', 10),
+            row('004012999', '除税后溢利', 60),
+            row('004025002', '股东应占溢利', 58),
+            row('004010010', '研发费用', 25),
+          ],
+        },
+        cashflow: {
+          reportName: 'RPT_HKF10_FN_CASHFLOW_PC',
+          rows: [
+            row('003999', '经营业务现金净额', 90),
+            row('005005', '购建固定资产', -40),
+            row('005007', '购建无形资产', -10),
+          ],
+        },
+      }
+    }),
     fetchStatements: vi.fn(async () => ({
       balance: load('balance'),
       income: load('income'),
@@ -76,6 +122,14 @@ describe('运行时现场报告', () => {
 
     expect(report.ticker).toBe('600585')
     expect(store.getEvidence('600585')?.market.currency).toBe('CNY')
+  })
+
+  it('纯港股标的走港股报表，标注 IFRS', async () => {
+    const store = useRuntimeReportStore()
+    const report = await store.generate({ ticker: '03690', hkCode: '03690', name: '美团-W' })
+
+    expect(report.ticker).toBe('03690')
+    expect(store.getEvidence('03690')?.facts.accountingStandard).toBe('IFRS')
   })
 
   it('清除后本机缓存同步删除', async () => {

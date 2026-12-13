@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
+import { buildHkFactBase } from '@/core/facts/hk'
 import { buildFactBase } from '@/core/facts/normalize'
 import type { CompanyRef, FactBase } from '@/core/facts/types'
 import type { MarketSnapshot } from '@/core/market/types'
@@ -9,7 +10,7 @@ import { assembleScoredCompany } from '@/core/scorecard/assemble'
 import { evaluateTeacher } from '@/core/scorecard/evaluate'
 import { TEACHERS } from '@/core/scorecard/teachers'
 import type { ReportDocument } from '@/types/report'
-import { fetchAMarket, fetchCompany, fetchMarket, fetchStatements } from '@/data/remote'
+import { fetchAMarket, fetchCompany, fetchHkStatements, fetchMarket, fetchStatements } from '@/data/remote'
 
 const STORAGE_KEY = 'specscale.runtime.reports'
 const EVIDENCE_KEY = 'specscale.runtime.evidence'
@@ -68,7 +69,7 @@ export const useRuntimeReportStore = defineStore('runtimeReport', () => {
 
   async function generate(input: {
     ticker: string
-    aCode: string
+    aCode?: string
     hkCode?: string
     name: string
     industry?: string
@@ -76,23 +77,34 @@ export const useRuntimeReportStore = defineStore('runtimeReport', () => {
     busy.value = true
     error.value = ''
     try {
-      const marketPromise = input.hkCode
-        ? fetchMarket(input.hkCode)
-        : fetchAMarket(input.aCode)
+      const marketPromise = input.hkCode ? fetchMarket(input.hkCode) : fetchAMarket(input.aCode ?? '')
+      const companyPromise = input.aCode
+        ? fetchCompany(input.aCode).catch(() => ({ name: null, industry: null }))
+        : Promise.resolve({ name: null, industry: null })
+      const statementsPromise = input.aCode
+        ? fetchStatements(input.aCode)
+        : fetchHkStatements(input.hkCode ?? '')
       const [statements, market, companyInfo] = await Promise.all([
-        fetchStatements(input.aCode),
+        statementsPromise,
         marketPromise,
-        fetchCompany(input.aCode).catch(() => ({ name: null, industry: null })),
+        companyPromise,
       ])
 
+      const industry = input.industry ?? companyInfo.industry ?? '未知'
       const company: CompanyRef = {
         name: input.name,
-        hkCode: input.ticker,
-        aCode: input.aCode,
-        industry: input.industry ?? companyInfo.industry ?? '未知',
+        hkCode: input.hkCode ?? input.ticker,
+        ...(input.aCode ? { aCode: input.aCode } : {}),
+        industry,
       }
 
-      const factBase = buildFactBase(company, statements, new Date().toISOString())
+      const factBase = input.aCode
+        ? buildFactBase(company, statements, new Date().toISOString())
+        : buildHkFactBase(
+            { name: input.name, hkCode: input.hkCode ?? input.ticker, industry },
+            statements,
+            new Date().toISOString(),
+          )
       const outcomes = TEACHERS.map((teacher) => evaluateTeacher(teacher, factBase, market))
       const scored = assembleScoredCompany(factBase, market, outcomes)
       const report = composeReport(factBase, scored, market)
