@@ -42,8 +42,8 @@ function main(): void {
   for (const [index, company] of universe.entries()) {
     const label = `[${index + 1}/${universe.length}] ${company.aCode} ${company.name}`
     try {
-      const factsPath = resolve(FACTS_DIR, `${company.aCode}.json`)
-      const scoresPath = resolve(SCORES_DIR, `${company.aCode}.json`)
+      const factsPath = resolve(FACTS_DIR, `${company.aCode!}.json`)
+      const scoresPath = resolve(SCORES_DIR, `${company.aCode!}.json`)
       const marketPath = resolve(MARKET_DIR, `${company.hkCode}.json`)
 
       requireFile(factsPath, '事实快照')
@@ -66,7 +66,7 @@ function main(): void {
         .join(' ')
       console.log(`${label} OK 分歧 ${report.divergence.length} 假设 ${report.hypotheses.length} ${summary}`)
     } catch (error) {
-      failures.push({ aCode: company.aCode, name: company.name, reason: messageOf(error) })
+      failures.push({ aCode: company.aCode!, name: company.name, reason: messageOf(error) })
       console.error(`${label} 失败：${messageOf(error)}`)
     }
   }

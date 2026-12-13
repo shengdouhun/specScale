@@ -304,3 +304,68 @@ pub async fn fetch_company(a_code: String) -> Result<Value, String> {
         "industry": row.get("INDUSTRYCSRC1").and_then(|value| value.as_str())
     }))
 }
+
+#[tauri::command]
+pub async fn fetch_hk_statements(hk_code: String) -> Result<Value, String> {
+    let code = hk_code.trim();
+    if code.len() != 5 {
+        return Err("港股代码必须是 5 位".into());
+    }
+    let secucode = format!("{code}.HK");
+    let filter_raw = format!("(SECUCODE=\"{secucode}\")");
+    let filter = urlencoding::encode(&filter_raw).into_owned();
+
+    let mut result = serde_json::Map::new();
+    for (key, report_name) in [
+        ("balance", "RPT_HKF10_FN_BALANCE"),
+        ("income", "RPT_HKF10_FN_INCOME"),
+        ("cashflow", "RPT_HKF10_FN_CASHFLOW_PC"),
+    ] {
+        let mut rows: Vec<Value> = Vec::new();
+        for page in 1..=4 {
+            let url = format!(
+                "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName={report_name}&columns=ALL&pageNumber={page}&pageSize=500&filter={filter}&sortColumns=REPORT_DATE&sortTypes=-1"
+            );
+            let payload: Value = get(&url)
+                .await?
+                .json()
+                .await
+                .map_err(|error| format!("{report_name} 解析失败：{error}"))?;
+            let batch = payload
+                .get("result")
+                .and_then(|result| result.get("data"))
+                .and_then(|data| data.as_array())
+                .cloned()
+                .unwrap_or_default();
+            let count = batch.len();
+            rows.extend(batch);
+            if count < 500 {
+                break;
+            }
+        }
+
+        // 现金流量表没有 REPORT_TYPE，只能按日期判断年报
+        let annual: Vec<Value> = rows
+            .into_iter()
+            .filter(|row| {
+                let date = row
+                    .get("REPORT_DATE")
+                    .and_then(|value| value.as_str())
+                    .unwrap_or("");
+                let is_annual_date = date.len() >= 10 && date[..10].ends_with("12-31");
+                if report_name == "RPT_HKF10_FN_CASHFLOW_PC" {
+                    is_annual_date
+                } else {
+                    row.get("REPORT_TYPE").and_then(|value| value.as_str()) == Some("年报")
+                }
+            })
+            .collect();
+
+        result.insert(
+            key.to_string(),
+            serde_json::json!({ "reportName": report_name, "rows": annual }),
+        );
+    }
+
+    Ok(Value::Object(result))
+}

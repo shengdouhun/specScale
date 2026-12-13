@@ -32,7 +32,7 @@ async function main(): Promise<void> {
   for (const [index, company] of universe.entries()) {
     const label = `[${index + 1}/${universe.length}] ${company.aCode} ${company.name}`
     try {
-      const reports = await fetchAllReports(company.aCode)
+      const reports = await fetchAllReports(company.aCode!)
       const factBase = buildFactBase(company, reports, new Date().toISOString())
 
       const issues = validateFactBase(factBase)
@@ -45,7 +45,7 @@ async function main(): Promise<void> {
       }
 
       writeFileSync(
-        resolve(OUTPUT_DIR, `${company.aCode}.json`),
+        resolve(OUTPUT_DIR, `${company.aCode!}.json`),
         serializeFactBase(factBase),
         'utf8',
       )
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
         `${label} OK periods=${factBase.periods.length} missing=${factBase.missing.length}`,
       )
     } catch (error) {
-      failures.push({ aCode: company.aCode, name: company.name, reason: messageOf(error) })
+      failures.push({ aCode: company.aCode!, name: company.name, reason: messageOf(error) })
       console.error(`${label} 失败：${messageOf(error)}`)
     }
 

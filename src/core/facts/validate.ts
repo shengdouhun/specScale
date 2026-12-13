@@ -36,11 +36,11 @@ export function validateFactBase(input: unknown): ValidationIssue[] {
   if (input.schemaVersion !== 1) {
     push('schemaVersion', '必须为 1')
   }
-  if (input.accountingStandard !== 'CAS') {
-    push('accountingStandard', '第一版只支持 CAS')
+  if (input.accountingStandard !== 'CAS' && input.accountingStandard !== 'IFRS') {
+    push('accountingStandard', '必须是 CAS 或 IFRS')
   }
-  if (input.currency !== 'CNY') {
-    push('currency', '第一版只支持 CNY')
+  if (input.currency !== 'CNY' && input.currency !== 'HKD') {
+    push('currency', '必须是 CNY 或 HKD')
   }
 
   if (!isRecord(input.company)) {
@@ -58,8 +58,8 @@ export function validateFactBase(input: unknown): ValidationIssue[] {
     if (typeof hkCode !== 'string' || !HK_CODE_PATTERN.test(hkCode)) {
       push('company.hkCode', '必须是 5 位数字')
     }
-    if (typeof aCode !== 'string' || !A_CODE_PATTERN.test(aCode)) {
-      push('company.aCode', '必须是 6 位数字')
+    if (aCode !== undefined && (typeof aCode !== 'string' || !A_CODE_PATTERN.test(aCode))) {
+      push('company.aCode', '存在时必须是 6 位数字')
     }
   }
 

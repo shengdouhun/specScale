@@ -39,7 +39,7 @@ function main(): void {
   for (const [index, company] of universe.entries()) {
     const label = `[${index + 1}/${universe.length}] ${company.aCode} ${company.name}`
     try {
-      const factsPath = resolve(FACTS_DIR, `${company.aCode}.json`)
+      const factsPath = resolve(FACTS_DIR, `${company.aCode!}.json`)
       const marketPath = resolve(MARKET_DIR, `${company.hkCode}.json`)
       if (!existsSync(factsPath)) {
         throw new Error('缺少 Fact Base 快照，请先运行 pnpm facts:fetch')
@@ -55,7 +55,7 @@ function main(): void {
       const scored = assembleScoredCompany(factBase, market, outcomes)
 
       writeFileSync(
-        resolve(OUTPUT_DIR, `${company.aCode}.json`),
+        resolve(OUTPUT_DIR, `${company.aCode!}.json`),
         serializeScoredCompany(scored),
         'utf8',
       )
@@ -65,7 +65,7 @@ function main(): void {
         .join(' ')
       console.log(`${label} OK ${summary}`)
     } catch (error) {
-      failures.push({ aCode: company.aCode, name: company.name, reason: messageOf(error) })
+      failures.push({ aCode: company.aCode!, name: company.name, reason: messageOf(error) })
       console.error(`${label} 失败：${messageOf(error)}`)
     }
   }

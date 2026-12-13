@@ -36,6 +36,11 @@ export async function fetchCompany(aCode: string): Promise<RemoteCompany> {
   return invoke<RemoteCompany>('fetch_company', { aCode })
 }
 
+export async function fetchHkStatements(hkCode: string): Promise<CompanyReports> {
+  ensureDesktop()
+  return invoke<CompanyReports>('fetch_hk_statements', { hkCode })
+}
+
 export async function fetchStatements(aCode: string): Promise<CompanyReports> {
   ensureDesktop()
   return invoke<CompanyReports>('fetch_statements', { aCode })

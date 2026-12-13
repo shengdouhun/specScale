@@ -30,8 +30,8 @@ export interface CompanyRef {
   name: string
   /** 港股代码，5 位，如 02318 */
   hkCode: string
-  /** A 股代码，6 位，如 601318 */
-  aCode: string
+  /** A 股代码，6 位；纯港股公司没有这个字段 */
+  aCode?: string
   industry: string
 }
 
@@ -44,9 +44,10 @@ export interface FactBaseMeta {
 export interface FactBase {
   schemaVersion: 1
   company: CompanyRef
-  /** 第一版只取 A 股口径 */
-  accountingStandard: 'CAS'
-  currency: 'CNY'
+  /** 数据来源的会计准则：A 股为 CAS，港股为 IFRS */
+  accountingStandard: 'CAS' | 'IFRS'
+  /** 报表币种 */
+  currency: 'CNY' | 'HKD'
   /** 升序，例如 ['2021A', '2022A', '2023A', '2024A', '2025A'] */
   periods: string[]
   facts: Record<string, FactSeries>
